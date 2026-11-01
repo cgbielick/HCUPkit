@@ -1,0 +1,359 @@
+supplemental:
+  file: Stataload_NIS_2002_Supplemental.Do
+  year: 2002
+  file_type: supplemental
+  variable_count: 43
+  global_missing_values: ~
+  variables:
+  - name: TRENDWT
+    type: double
+    start: 1
+    end: 11
+    width: 11.0
+    label: Trend weight to discharges in the universe
+    missing_values:
+    - '-99.9999999'
+    - '-88.8888888'
+    - '-66.6666666'
+  - name: NDX
+    type: integer
+    start: 12
+    end: 13
+    width: 2.0
+    label: I:Number of diagnoses on this discharge
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DXCCS1
+    type: integer
+    start: 14
+    end: 16
+    width: 3.0
+    label: 'CCS: principal diagnosis'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS2
+    type: integer
+    start: 17
+    end: 19
+    width: 3.0
+    label: 'CCS: diagnosis 2'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS3
+    type: integer
+    start: 20
+    end: 22
+    width: 3.0
+    label: 'CCS: diagnosis 3'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS4
+    type: integer
+    start: 23
+    end: 25
+    width: 3.0
+    label: 'CCS: diagnosis 4'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS5
+    type: integer
+    start: 26
+    end: 28
+    width: 3.0
+    label: 'CCS: diagnosis 5'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS6
+    type: integer
+    start: 29
+    end: 31
+    width: 3.0
+    label: 'CCS: diagnosis 6'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS7
+    type: integer
+    start: 32
+    end: 34
+    width: 3.0
+    label: 'CCS: diagnosis 7'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS8
+    type: integer
+    start: 35
+    end: 37
+    width: 3.0
+    label: 'CCS: diagnosis 8'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS9
+    type: integer
+    start: 38
+    end: 40
+    width: 3.0
+    label: 'CCS: diagnosis 9'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS10
+    type: integer
+    start: 41
+    end: 43
+    width: 3.0
+    label: 'CCS: diagnosis 10'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS11
+    type: integer
+    start: 44
+    end: 46
+    width: 3.0
+    label: 'CCS: diagnosis 11'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS12
+    type: integer
+    start: 47
+    end: 49
+    width: 3.0
+    label: 'CCS: diagnosis 12'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS13
+    type: integer
+    start: 50
+    end: 52
+    width: 3.0
+    label: 'CCS: diagnosis 13'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS14
+    type: integer
+    start: 53
+    end: 55
+    width: 3.0
+    label: 'CCS: diagnosis 14'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS15
+    type: integer
+    start: 56
+    end: 58
+    width: 3.0
+    label: 'CCS: diagnosis 15'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: E_CCS1
+    type: integer
+    start: 59
+    end: 62
+    width: 4.0
+    label: 'CCS: E Code 1'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS2
+    type: integer
+    start: 63
+    end: 66
+    width: 4.0
+    label: 'CCS: E Code 2'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS3
+    type: integer
+    start: 67
+    end: 70
+    width: 4.0
+    label: 'CCS: E Code 3'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS4
+    type: integer
+    start: 71
+    end: 74
+    width: 4.0
+    label: 'CCS: E Code 4'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: NECODE
+    type: integer
+    start: 75
+    end: 77
+    width: 3.0
+    label: Number of E codes on this record
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: ZipInc_Qrtl
+    type: integer
+    start: 78
+    end: 79
+    width: 2.0
+    label: Median Household Income Quartiles for Patient's ZIP Code
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: KEY
+    type: double
+    start: 80
+    end: 94
+    width: 15.0
+    label: HCUP record identifier
+  - name: DX1
+    type: character
+    start: 95
+    end: 99
+    width: 5.0
+    label: Principal diagnosis
+  - name: DX2
+    type: character
+    start: 100
+    end: 104
+    width: 5.0
+    label: Diagnosis 2
+  - name: DX3
+    type: character
+    start: 105
+    end: 109
+    width: 5.0
+    label: Diagnosis 3
+  - name: DX4
+    type: character
+    start: 110
+    end: 114
+    width: 5.0
+    label: Diagnosis 4
+  - name: DX5
+    type: character
+    start: 115
+    end: 119
+    width: 5.0
+    label: Diagnosis 5
+  - name: DX6
+    type: character
+    start: 120
+    end: 124
+    width: 5.0
+    label: Diagnosis 6
+  - name: DX7
+    type: character
+    start: 125
+    end: 129
+    width: 5.0
+    label: Diagnosis 7
+  - name: DX8
+    type: character
+    start: 130
+    end: 134
+    width: 5.0
+    label: Diagnosis 8
+  - name: DX9
+    type: character
+    start: 135
+    end: 139
+    width: 5.0
+    label: Diagnosis 9
+  - name: DX10
+    type: character
+    start: 140
+    end: 144
+    width: 5.0
+    label: Diagnosis 10
+  - name: DX11
+    type: character
+    start: 145
+    end: 149
+    width: 5.0
+    label: Diagnosis 11
+  - name: DX12
+    type: character
+    start: 150
+    end: 154
+    width: 5.0
+    label: Diagnosis 12
+  - name: DX13
+    type: character
+    start: 155
+    end: 159
+    width: 5.0
+    label: Diagnosis 13
+  - name: DX14
+    type: character
+    start: 160
+    end: 164
+    width: 5.0
+    label: Diagnosis 14
+  - name: DX15
+    type: character
+    start: 165
+    end: 169
+    width: 5.0
+    label: Diagnosis 15
+  - name: ECODE1
+    type: character
+    start: 170
+    end: 174
+    width: 5.0
+    label: E code 1
+  - name: ECODE2
+    type: character
+    start: 175
+    end: 179
+    width: 5.0
+    label: E code 2
+  - name: ECODE3
+    type: character
+    start: 180
+    end: 184
+    width: 5.0
+    label: E code 3
+  - name: ECODE4
+    type: character
+    start: 185
+    end: 189
+    width: 5.0
+    label: E code 4

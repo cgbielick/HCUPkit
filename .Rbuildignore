@@ -1,0 +1,12 @@
+^data-raw$
+^doc$
+^Meta$
+^\.github$
+^\.claude$
+^.*\.Rproj$
+^\.Rproj\.user$
+^.*\.code-workspace$
+^CONTRIBUTING\.md$
+^CODE_OF_CONDUCT\.md$
+^CITATION\.cff$
+^LICENSE\.md$

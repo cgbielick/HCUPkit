@@ -1,0 +1,349 @@
+---
+title: "Trend Analysis Workflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Trend Analysis Workflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 5
+)
+```
+
+## Overview
+This vignette demonstrates how to analyze temporal trends in NIS hospitalization
+data using HCUPkit. The workflow covers:
+
+1. Testing for significant linear trends over time
+2. Comparing trends between groups (regions, demographics)
+3. Visualizing trends with confidence intervals
+4. Creating publication-ready trend tables
+
+## Prerequisites
+
+```{r setup, eval=FALSE}
+library(HCUPkit)
+library(data.table)
+library(ggplot2)
+
+# Assumes you have rate data from the rate calculation workflow
+# See: vignette("rate-calculation-workflow")
+```
+
+## Example Data Structure
+
+Trend analysis functions expect rate or count data with at minimum:
+
+- `YEAR`: Numeric year column
+- Outcome variable (e.g., `hosp_rate`, `n_condition`)
+- Grouping variables (e.g., `region`, `condition`)
+
+```{r example-data, eval=FALSE}
+# Example structure of rate data
+head(regional_rates)
+#>   YEAR   region condition hosp_rate hosp_rate_ci_lower hosp_rate_ci_upper
+#> 1 2011 Northeast       PJP    1286.2             1168.5             1403.9
+#> 2 2012 Northeast       PJP    1198.5             1084.2             1312.8
+#> ...
+```
+
+## Testing for Trends
+
+### Single Group Trend Test
+
+Use `test_trend()` to test for a significant linear trend using quasi-Poisson
+regression. This approach is appropriate for count or rate data that may be
+overdispersed.
+
+```{r test-trend-single, eval=FALSE}
+# Subset survey design to Northeast region
+svy_northeast <- subset(survey_obj, region == "Northeast")
+
+result <- test_trend(
+  survey_design = svy_northeast,
+  outcome_var = "LOS",
+  year_var = "YEAR"
+)
+
+print(result)
+#>     estimate  std_error    p_value       trend annual_pct_change
+#> 1 -0.0312    0.0089      0.0023     Decreasing           -3.07
+```
+
+The output includes:
+
+- **estimate**: Log-linear coefficient (positive = increasing, negative = decreasing)
+- **std_error**: Standard error of the estimate
+- **p_value**: P-value for trend test
+- **trend**: Direction ("Increasing", "Decreasing", or "No significant trend")
+- **annual_pct_change**: Approximate annual percent change
+
+### Testing Trends Across Multiple Groups
+
+Use `calculate_trends()` to efficiently test trends across all combinations
+of grouping variables:
+```{r calculate-trends, eval=FALSE}
+# Calculate trends across regions using the survey design
+all_trends <- calculate_trends(
+  survey_design = survey_obj,
+  outcome_vars = c("LOS", "TOTCHG"),
+  group_vars = c("region")
+)
+
+# Filter to significant decreasing trends
+significant_decreases <- all_trends[
+  LOS_p_value < 0.05 & LOS_trend == "Decreasing"
+]
+
+print(significant_decreases[, .(region, LOS_annual_pct_change)])
+```
+
+## Comparing Trends Between Groups
+
+To test whether trends differ significantly between two groups (e.g., South vs
+Northeast), use `compare_trends()`:
+
+```{r compare-trends, eval=FALSE}
+# Compare trends: South vs Northeast
+comparison <- compare_trends(
+  survey_design = survey_obj,
+  outcome_var = "LOS",
+  group_var = "region",
+  group1 = "South",
+  group2 = "Northeast"
+)
+
+print(comparison)
+#>   group1    group2 group1_estimate group2_estimate ... interaction_p conclusion
+#> 1  South Northeast          0.0215         -0.0312 ...         0.001 Trends differ...
+
+# Access the plain-English conclusion
+cat(comparison$conclusion)
+#> Trends differ significantly (p = 0.001): South trend steeper than Northeast
+```
+
+This is useful for:
+
+- Identifying regional disparities in trend directions
+- Testing whether interventions affected trends differently by group
+- Documenting trend differences for manuscripts
+
+## Visualizing Trends
+
+### Basic Trend Plot
+
+Use `plot_trend()` to create publication-ready trend visualizations:
+
+```{r plot-basic, eval=FALSE}
+# Single condition, all regions
+p <- plot_trend(
+  data = regional_rates[condition == "PJP"],
+  color_by = "region",
+  title = "PJP Hospitalization Rates by Region, 2011-2022",
+  y_label = "Rate per 100,000 PWH"
+)
+
+print(p)
+```
+
+### Faceted Trend Plots
+
+For multiple conditions:
+
+```{r plot-faceted, eval=FALSE}
+# Multiple conditions in a grid
+p <- plot_trend(
+  data = regional_rates[condition %in% condition_groups$oi_main],
+  facet_by = "condition",
+  color_by = "region",
+  ncol = 2,
+  title = "OI Hospitalization Trends by Condition and Region"
+)
+
+# Save for publication
+export_plot(p, "Figure1_oi_trends.png", width = 12, height = 10, dpi = 300)
+```
+
+### Customizing Plots
+
+```{r plot-custom, eval=FALSE}
+# National trend only, no points
+p <- plot_trend(
+  data = national_rates[condition == "anyOI"],
+  show_points = FALSE,
+  line_size = 1.5,
+  ci_alpha = 0.3,
+  title = "National Any OI Trend"
+) +
+  # Add custom ggplot2 elements
+  ggplot2::scale_y_continuous(labels = scales::comma) +
+  ggplot2::theme(plot.title = ggplot2::element_text(face = "bold"))
+```
+
+## Creating Trend Tables
+
+### Rate Trend Table
+
+Use the formatting utilities to create tables:
+
+```{r format-table, eval=FALSE}
+# Format rates for display
+regional_rates[, rate_formatted := format_rate_ci(
+  hosp_rate, hosp_rate_ci_lower, hosp_rate_ci_upper
+)]
+
+# Add trend p-values
+rate_table <- merge(regional_rates, all_trends[, .(condition, region, hosp_rate_p_value)])
+rate_table[, trend_p := format_pval(hosp_rate_p_value)]
+
+# Pivot to wide format for publication
+library(tidyr)
+wide_table <- rate_table %>%
+  select(condition, region, YEAR, rate_formatted, trend_p) %>%
+  pivot_wider(
+    names_from = YEAR,
+    values_from = rate_formatted,
+    id_cols = c(condition, region, trend_p)
+  )
+```
+
+### Hierarchical Trend Table
+
+For complex tables with condition/rate-type/region hierarchy:
+
+```{r hierarchical-table, eval=FALSE}
+# Pre-format the rates
+regional_rates[, hosp_rate_formatted := format_rate_ci(
+  hosp_rate, hosp_rate_ci_lower, hosp_rate_ci_upper
+)]
+
+# Create hierarchical table
+tbl <- make_trend_table(
+  data = regional_rates,
+  conditions = condition_groups$oi_main,
+  condition_labels = condition_labels,
+  value_cols = list(hosp_rate_formatted = "Hospitalization Rate"),
+  trend_data = all_trends,
+  regions = region_order,
+  format = "flextable"
+)
+
+# Export to Word
+export_table(tbl, "Table2_rate_trends.docx")
+```
+
+## Complete Workflow Example
+
+```{r complete-workflow, eval=FALSE}
+# 1. Load survey design and rate summaries
+survey_obj <- readRDS("data/survey/nis_survey.rds")
+regional_rates <- readRDS("data/rates/regional_oi_rates.rds")
+
+# 2. Calculate survey-weighted trends by region
+regional_trends <- calculate_trends(
+  survey_design = survey_obj,
+  outcome_vars = c("LOS", "TOTCHG"),
+  group_vars = c("region")
+)
+
+# 3. Compare regional trends
+south_vs_northeast <- compare_trends(
+  survey_design = survey_obj,
+  outcome_var = "LOS",
+  group_var = "region",
+  group1 = "South",
+  group2 = "Northeast"
+)
+
+# 4. Create visualizations
+p_trends <- plot_trend(
+  data = regional_rates[condition %in% c("anyOI", "PJP", "candida_eso")],
+  facet_by = "condition",
+  color_by = "region",
+  title = "OI Hospitalization Trends, 2011-2022"
+)
+
+export_plot(p_trends, "output/Figure1_trends.png", width = 10, height = 8)
+
+# 5. Create publication table
+regional_rates[, rate_formatted := format_rate_ci(
+  hosp_rate, hosp_rate_ci_lower, hosp_rate_ci_upper
+)]
+
+tbl <- make_trend_table(
+  data = regional_rates,
+  conditions = condition_groups$oi_main,
+  condition_labels = condition_labels,
+  value_cols = list(rate_formatted = "Hospitalization Rate"),
+  trend_data = rate_trends,
+  format = "flextable"
+)
+
+export_table(tbl, "output/Table2_rate_trends.docx")
+```
+
+## Condition Labels and Groups
+
+The package provides pre-defined condition labels and groupings:
+
+```{r condition-data, eval=FALSE}
+# Display labels for publications
+condition_labels["PJP"]
+#> "Pneumocystis jirovecii Pneumonia"
+
+# Pre-defined groups for main vs supplementary tables
+condition_groups$oi_main
+#> [1] "anyOI" "PJP" "candida_eso" "cytomegalovirus" ...
+
+condition_groups$oi_supplementary
+#> [1] "toxoplasmosis" "coccidioidomycosis" ...
+
+# Standard region ordering
+region_order
+#> [1] "Northeast" "Midwest" "South" "West"
+```
+
+## Statistical Notes
+
+### Quasi-Poisson Regression
+
+The `test_trend()` function uses quasi-Poisson regression because:
+
+1. **Overdispersion**: Count and rate data often have variance > mean
+2. **Non-negative**: Rates and counts cannot be negative
+3. **Multiplicative trends**: Log-link models percent change per year
+
+The model is: `log(outcome) ~ year`
+
+A positive coefficient indicates the outcome is increasing over time;
+negative indicates decreasing.
+
+### Interpreting Annual Percent Change
+
+The `annual_pct_change` is calculated as: `(exp(estimate) - 1) * 100`
+
+For example:
+- Coefficient = 0.03 → 3.05% annual increase
+- Coefficient = -0.05 → 4.88% annual decrease
+
+### Interaction Test for Comparing Trends
+
+`compare_trends()` fits: `outcome ~ year * group`
+
+The interaction term tests whether the slopes (trends) differ between groups.
+A significant interaction (p < 0.05) indicates the groups have statistically
+different trend directions or magnitudes.
+
+## See Also
+
+- `vignette("rate-calculation-workflow")` - Calculate rates from survey data
+- `vignette("survey-analysis-workflow")` - Create survey objects
+- `?test_trend` - Detailed function documentation
+- `?compare_trends` - Trend comparison details
+- `?plot_trend` - Visualization options

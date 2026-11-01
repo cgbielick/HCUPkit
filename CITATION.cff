@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "HCUPkit: Tools for Working with HCUP Nationwide Inpatient Sample Data in R"
+version: 1.1.2
+authors:
+  - family-names: Bielick
+    given-names: Catherine
+    orcid: "https://orcid.org/0000-0003-1871-3909"
+    email: cbielick@gmail.com
+    affiliation: "Beth Israel Deaconess Medical Center, Harvard Medical School"
+license: MIT
+repository-code: "https://github.com/cgbielick/HCUPkit"
+keywords:
+  - HCUP
+  - NIS
+  - Nationwide Inpatient Sample
+  - survey analysis
+  - health services research
+  - R
+  - Elixhauser
+  - ICD codes

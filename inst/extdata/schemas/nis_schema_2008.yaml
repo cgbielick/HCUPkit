@@ -1,0 +1,2415 @@
+core:
+  file: StataLoad_NIS_2008_Core.Do
+  year: 2008
+  file_type: core
+  variable_count: 135
+  global_missing_values: ~
+  variables:
+  - name: AGE
+    type: integer
+    start: 1
+    end: 3
+    width: 3.0
+    label: Age in years at admission
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: AGEDAY
+    type: integer
+    start: 4
+    end: 6
+    width: 3.0
+    label: Age in days (when age < 1 year)
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: AMONTH
+    type: integer
+    start: 7
+    end: 8
+    width: 2.0
+    label: Admission month
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: ASOURCE
+    type: integer
+    start: 9
+    end: 10
+    width: 2.0
+    label: Admission source (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: ASOURCEUB92
+    type: character
+    start: 11
+    end: 11
+    width: 1.0
+    label: Admission source (UB-92 standard coding)
+  - name: ASOURCE_X
+    type: character
+    start: 12
+    end: 14
+    width: 3.0
+    label: Admission source (as received from source)
+  - name: ATYPE
+    type: integer
+    start: 15
+    end: 16
+    width: 2.0
+    label: Admission type
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: AWEEKEND
+    type: integer
+    start: 17
+    end: 18
+    width: 2.0
+    label: Admission day is a weekend
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DIED
+    type: integer
+    start: 19
+    end: 20
+    width: 2.0
+    label: Died during hospitalization
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DISCWT
+    type: double
+    start: 21
+    end: 31
+    width: 11.0
+    label: Weight to discharges in AHA universe
+    missing_values:
+    - '-99.9999999'
+    - '-88.8888888'
+    - '-66.6666666'
+  - name: DISPUB04
+    type: integer
+    start: 32
+    end: 33
+    width: 2.0
+    label: Disposition of patient (UB-04 standard coding)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DISPUNIFORM
+    type: integer
+    start: 34
+    end: 35
+    width: 2.0
+    label: Disposition of patient (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DQTR
+    type: integer
+    start: 36
+    end: 37
+    width: 2.0
+    label: Discharge quarter
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DQTR_X
+    type: integer
+    start: 38
+    end: 39
+    width: 2.0
+    label: Discharge quarter (as received from source)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DRG
+    type: integer
+    start: 40
+    end: 42
+    width: 3.0
+    label: DRG in effect on discharge date
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DRG24
+    type: integer
+    start: 43
+    end: 45
+    width: 3.0
+    label: DRG, version 24
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DRGVER
+    type: integer
+    start: 46
+    end: 47
+    width: 2.0
+    label: DRG grouper version used on discharge date
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DRG_NoPOA
+    type: integer
+    start: 48
+    end: 50
+    width: 3.0
+    label: DRG in use on discharge date, calculated without POA
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DSHOSPID
+    type: character
+    start: 51
+    end: 67
+    width: 17.0
+    label: Data source hospital identifier
+  - name: DX1
+    type: character
+    start: 68
+    end: 72
+    width: 5.0
+    label: Diagnosis 1
+  - name: DX2
+    type: character
+    start: 73
+    end: 77
+    width: 5.0
+    label: Diagnosis 2
+  - name: DX3
+    type: character
+    start: 78
+    end: 82
+    width: 5.0
+    label: Diagnosis 3
+  - name: DX4
+    type: character
+    start: 83
+    end: 87
+    width: 5.0
+    label: Diagnosis 4
+  - name: DX5
+    type: character
+    start: 88
+    end: 92
+    width: 5.0
+    label: Diagnosis 5
+  - name: DX6
+    type: character
+    start: 93
+    end: 97
+    width: 5.0
+    label: Diagnosis 6
+  - name: DX7
+    type: character
+    start: 98
+    end: 102
+    width: 5.0
+    label: Diagnosis 7
+  - name: DX8
+    type: character
+    start: 103
+    end: 107
+    width: 5.0
+    label: Diagnosis 8
+  - name: DX9
+    type: character
+    start: 108
+    end: 112
+    width: 5.0
+    label: Diagnosis 9
+  - name: DX10
+    type: character
+    start: 113
+    end: 117
+    width: 5.0
+    label: Diagnosis 10
+  - name: DX11
+    type: character
+    start: 118
+    end: 122
+    width: 5.0
+    label: Diagnosis 11
+  - name: DX12
+    type: character
+    start: 123
+    end: 127
+    width: 5.0
+    label: Diagnosis 12
+  - name: DX13
+    type: character
+    start: 128
+    end: 132
+    width: 5.0
+    label: Diagnosis 13
+  - name: DX14
+    type: character
+    start: 133
+    end: 137
+    width: 5.0
+    label: Diagnosis 14
+  - name: DX15
+    type: character
+    start: 138
+    end: 142
+    width: 5.0
+    label: Diagnosis 15
+  - name: DXCCS1
+    type: integer
+    start: 143
+    end: 145
+    width: 3.0
+    label: 'CCS: diagnosis 1'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS2
+    type: integer
+    start: 146
+    end: 148
+    width: 3.0
+    label: 'CCS: diagnosis 2'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS3
+    type: integer
+    start: 149
+    end: 151
+    width: 3.0
+    label: 'CCS: diagnosis 3'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS4
+    type: integer
+    start: 152
+    end: 154
+    width: 3.0
+    label: 'CCS: diagnosis 4'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS5
+    type: integer
+    start: 155
+    end: 157
+    width: 3.0
+    label: 'CCS: diagnosis 5'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS6
+    type: integer
+    start: 158
+    end: 160
+    width: 3.0
+    label: 'CCS: diagnosis 6'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS7
+    type: integer
+    start: 161
+    end: 163
+    width: 3.0
+    label: 'CCS: diagnosis 7'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS8
+    type: integer
+    start: 164
+    end: 166
+    width: 3.0
+    label: 'CCS: diagnosis 8'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS9
+    type: integer
+    start: 167
+    end: 169
+    width: 3.0
+    label: 'CCS: diagnosis 9'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS10
+    type: integer
+    start: 170
+    end: 172
+    width: 3.0
+    label: 'CCS: diagnosis 10'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS11
+    type: integer
+    start: 173
+    end: 175
+    width: 3.0
+    label: 'CCS: diagnosis 11'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS12
+    type: integer
+    start: 176
+    end: 178
+    width: 3.0
+    label: 'CCS: diagnosis 12'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS13
+    type: integer
+    start: 179
+    end: 181
+    width: 3.0
+    label: 'CCS: diagnosis 13'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS14
+    type: integer
+    start: 182
+    end: 184
+    width: 3.0
+    label: 'CCS: diagnosis 14'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS15
+    type: integer
+    start: 185
+    end: 187
+    width: 3.0
+    label: 'CCS: diagnosis 15'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: ECODE1
+    type: character
+    start: 188
+    end: 192
+    width: 5.0
+    label: E code 1
+  - name: ECODE2
+    type: character
+    start: 193
+    end: 197
+    width: 5.0
+    label: E code 2
+  - name: ECODE3
+    type: character
+    start: 198
+    end: 202
+    width: 5.0
+    label: E code 3
+  - name: ECODE4
+    type: character
+    start: 203
+    end: 207
+    width: 5.0
+    label: E code 4
+  - name: ELECTIVE
+    type: integer
+    start: 208
+    end: 209
+    width: 2.0
+    label: Elective versus non-elective admission
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: E_CCS1
+    type: integer
+    start: 210
+    end: 213
+    width: 4.0
+    label: 'CCS: E Code 1'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS2
+    type: integer
+    start: 214
+    end: 217
+    width: 4.0
+    label: 'CCS: E Code 2'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS3
+    type: integer
+    start: 218
+    end: 221
+    width: 4.0
+    label: 'CCS: E Code 3'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS4
+    type: integer
+    start: 222
+    end: 225
+    width: 4.0
+    label: 'CCS: E Code 4'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: FEMALE
+    type: integer
+    start: 226
+    end: 227
+    width: 2.0
+    label: Indicator of sex
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HCUP_ED
+    type: integer
+    start: 228
+    end: 230
+    width: 3.0
+    label: HCUP Emergency Department service indicator
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: HOSPBRTH
+    type: integer
+    start: 231
+    end: 232
+    width: 2.0
+    label: Indicator of birth in this hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSPID
+    type: integer
+    start: 233
+    end: 237
+    width: 5.0
+    label: HCUP hospital identification number
+  - name: HOSPST
+    type: character
+    start: 238
+    end: 239
+    width: 2.0
+    label: Hospital state postal code
+  - name: KEY
+    type: double
+    start: 240
+    end: 253
+    width: 14.0
+    label: HCUP record identifier
+  - name: LOS
+    type: integer
+    start: 254
+    end: 258
+    width: 5.0
+    label: Length of stay (cleaned)
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: LOS_X
+    type: integer
+    start: 259
+    end: 264
+    width: 6.0
+    label: Length of stay (as received from source)
+    missing_values:
+    - '-99999'
+    - '-88888'
+    - '-66666'
+  - name: MDC
+    type: integer
+    start: 265
+    end: 266
+    width: 2.0
+    label: MDC in effect on discharge date
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: MDC24
+    type: integer
+    start: 267
+    end: 268
+    width: 2.0
+    label: MDC, version 24
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: MDNUM1_R
+    type: integer
+    start: 269
+    end: 273
+    width: 5.0
+    label: Physician 1 number (re-identified)
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: MDNUM2_R
+    type: integer
+    start: 274
+    end: 278
+    width: 5.0
+    label: Physician 2 number (re-identified)
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: NCHRONIC
+    type: integer
+    start: 279
+    end: 280
+    width: 2.0
+    label: Number of chronic conditions
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: NDX
+    type: integer
+    start: 281
+    end: 282
+    width: 2.0
+    label: Number of diagnoses on this record
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: NECODE
+    type: integer
+    start: 283
+    end: 285
+    width: 3.0
+    label: Number of E codes on this record
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: NEOMAT
+    type: integer
+    start: 286
+    end: 287
+    width: 2.0
+    label: Neonatal and/or maternal DX and/or PR
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: NIS_STRATUM
+    type: integer
+    start: 288
+    end: 291
+    width: 4.0
+    label: Stratum used to sample hospital
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: NPR
+    type: integer
+    start: 292
+    end: 293
+    width: 2.0
+    label: Number of procedures on this record
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: ORPROC
+    type: integer
+    start: 294
+    end: 295
+    width: 2.0
+    label: Major operating room procedure indicator
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: PAY1
+    type: integer
+    start: 296
+    end: 297
+    width: 2.0
+    label: Primary expected payer (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: PAY1_X
+    type: character
+    start: 298
+    end: 307
+    width: 10.0
+    label: Primary expected payer (as received from source)
+  - name: PAY2
+    type: integer
+    start: 308
+    end: 309
+    width: 2.0
+    label: Secondary expected payer (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: PAY2_X
+    type: character
+    start: 310
+    end: 319
+    width: 10.0
+    label: Secondary expected payer (as received from source)
+  - name: PL_NCHS2006
+    type: integer
+    start: 320
+    end: 322
+    width: 3.0
+    label: 'Patient Location: NCHS Urban-Rural Code (V2006)'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PR1
+    type: character
+    start: 323
+    end: 326
+    width: 4.0
+    label: Procedure 1
+  - name: PR2
+    type: character
+    start: 327
+    end: 330
+    width: 4.0
+    label: Procedure 2
+  - name: PR3
+    type: character
+    start: 331
+    end: 334
+    width: 4.0
+    label: Procedure 3
+  - name: PR4
+    type: character
+    start: 335
+    end: 338
+    width: 4.0
+    label: Procedure 4
+  - name: PR5
+    type: character
+    start: 339
+    end: 342
+    width: 4.0
+    label: Procedure 5
+  - name: PR6
+    type: character
+    start: 343
+    end: 346
+    width: 4.0
+    label: Procedure 6
+  - name: PR7
+    type: character
+    start: 347
+    end: 350
+    width: 4.0
+    label: Procedure 7
+  - name: PR8
+    type: character
+    start: 351
+    end: 354
+    width: 4.0
+    label: Procedure 8
+  - name: PR9
+    type: character
+    start: 355
+    end: 358
+    width: 4.0
+    label: Procedure 9
+  - name: PR10
+    type: character
+    start: 359
+    end: 362
+    width: 4.0
+    label: Procedure 10
+  - name: PR11
+    type: character
+    start: 363
+    end: 366
+    width: 4.0
+    label: Procedure 11
+  - name: PR12
+    type: character
+    start: 367
+    end: 370
+    width: 4.0
+    label: Procedure 12
+  - name: PR13
+    type: character
+    start: 371
+    end: 374
+    width: 4.0
+    label: Procedure 13
+  - name: PR14
+    type: character
+    start: 375
+    end: 378
+    width: 4.0
+    label: Procedure 14
+  - name: PR15
+    type: character
+    start: 379
+    end: 382
+    width: 4.0
+    label: Procedure 15
+  - name: PRCCS1
+    type: integer
+    start: 383
+    end: 385
+    width: 3.0
+    label: 'CCS: procedure 1'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS2
+    type: integer
+    start: 386
+    end: 388
+    width: 3.0
+    label: 'CCS: procedure 2'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS3
+    type: integer
+    start: 389
+    end: 391
+    width: 3.0
+    label: 'CCS: procedure 3'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS4
+    type: integer
+    start: 392
+    end: 394
+    width: 3.0
+    label: 'CCS: procedure 4'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS5
+    type: integer
+    start: 395
+    end: 397
+    width: 3.0
+    label: 'CCS: procedure 5'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS6
+    type: integer
+    start: 398
+    end: 400
+    width: 3.0
+    label: 'CCS: procedure 6'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS7
+    type: integer
+    start: 401
+    end: 403
+    width: 3.0
+    label: 'CCS: procedure 7'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS8
+    type: integer
+    start: 404
+    end: 406
+    width: 3.0
+    label: 'CCS: procedure 8'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS9
+    type: integer
+    start: 407
+    end: 409
+    width: 3.0
+    label: 'CCS: procedure 9'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS10
+    type: integer
+    start: 410
+    end: 412
+    width: 3.0
+    label: 'CCS: procedure 10'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS11
+    type: integer
+    start: 413
+    end: 415
+    width: 3.0
+    label: 'CCS: procedure 11'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS12
+    type: integer
+    start: 416
+    end: 418
+    width: 3.0
+    label: 'CCS: procedure 12'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS13
+    type: integer
+    start: 419
+    end: 421
+    width: 3.0
+    label: 'CCS: procedure 13'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS14
+    type: integer
+    start: 422
+    end: 424
+    width: 3.0
+    label: 'CCS: procedure 14'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS15
+    type: integer
+    start: 425
+    end: 427
+    width: 3.0
+    label: 'CCS: procedure 15'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY1
+    type: integer
+    start: 428
+    end: 430
+    width: 3.0
+    label: Number of days from admission to PR1
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY2
+    type: integer
+    start: 431
+    end: 433
+    width: 3.0
+    label: Number of days from admission to PR2
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY3
+    type: integer
+    start: 434
+    end: 436
+    width: 3.0
+    label: Number of days from admission to PR3
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY4
+    type: integer
+    start: 437
+    end: 439
+    width: 3.0
+    label: Number of days from admission to PR4
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY5
+    type: integer
+    start: 440
+    end: 442
+    width: 3.0
+    label: Number of days from admission to PR5
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY6
+    type: integer
+    start: 443
+    end: 445
+    width: 3.0
+    label: Number of days from admission to PR6
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY7
+    type: integer
+    start: 446
+    end: 448
+    width: 3.0
+    label: Number of days from admission to PR7
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY8
+    type: integer
+    start: 449
+    end: 451
+    width: 3.0
+    label: Number of days from admission to PR8
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY9
+    type: integer
+    start: 452
+    end: 454
+    width: 3.0
+    label: Number of days from admission to PR9
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY10
+    type: integer
+    start: 455
+    end: 457
+    width: 3.0
+    label: Number of days from admission to PR10
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY11
+    type: integer
+    start: 458
+    end: 460
+    width: 3.0
+    label: Number of days from admission to PR11
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY12
+    type: integer
+    start: 461
+    end: 463
+    width: 3.0
+    label: Number of days from admission to PR12
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY13
+    type: integer
+    start: 464
+    end: 466
+    width: 3.0
+    label: Number of days from admission to PR13
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY14
+    type: integer
+    start: 467
+    end: 469
+    width: 3.0
+    label: Number of days from admission to PR14
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY15
+    type: integer
+    start: 470
+    end: 472
+    width: 3.0
+    label: Number of days from admission to PR15
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PointOfOriginUB04
+    type: character
+    start: 473
+    end: 473
+    width: 1.0
+    label: Point of origin for admission or visit, UB-04 standard coding
+  - name: PointOfOrigin_X
+    type: character
+    start: 474
+    end: 481
+    width: 8.0
+    label: Point of origin for admission or visit, as received from source
+  - name: RACE
+    type: integer
+    start: 482
+    end: 483
+    width: 2.0
+    label: Race (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: TOTCHG
+    type: double
+    start: 484
+    end: 493
+    width: 10.0
+    label: Total charges (cleaned)
+    missing_values:
+    - '-999999999'
+    - '-888888888'
+    - '-666666666'
+  - name: TOTCHG_X
+    type: double
+    start: 494
+    end: 508
+    width: 15.0
+    label: Total charges (as received from source)
+    missing_values:
+    - '-99999999999.99'
+    - '-88888888888.88'
+    - '-66666666666.66'
+  - name: TRAN_IN
+    type: integer
+    start: 509
+    end: 510
+    width: 2.0
+    label: Transfer in indicator
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: YEAR
+    type: integer
+    start: 511
+    end: 514
+    width: 4.0
+    label: Calendar year
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: ZIPINC_QRTL
+    type: integer
+    start: 515
+    end: 516
+    width: 2.0
+    label: Median household income national quartile for patient ZIP Code
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+dx_pr_grps:
+  file: StataLoad_NIS_2008_DX_PR_GRPS.Do
+  year: 2008
+  file_type: dx_pr_grps
+  variable_count: 47
+  global_missing_values: ~
+  variables:
+  - name: HOSPID
+    type: integer
+    start: 1
+    end: 5
+    width: 5.0
+    label: HCUP hospital identification number
+  - name: KEY
+    type: double
+    start: 6
+    end: 19
+    width: 14.0
+    label: HCUP record identifier
+  - name: CHRON1
+    type: integer
+    start: 20
+    end: 22
+    width: 3.0
+    label: Chronic condition indicator 1
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON2
+    type: integer
+    start: 23
+    end: 25
+    width: 3.0
+    label: Chronic condition indicator 2
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON3
+    type: integer
+    start: 26
+    end: 28
+    width: 3.0
+    label: Chronic condition indicator 3
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON4
+    type: integer
+    start: 29
+    end: 31
+    width: 3.0
+    label: Chronic condition indicator 4
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON5
+    type: integer
+    start: 32
+    end: 34
+    width: 3.0
+    label: Chronic condition indicator 5
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON6
+    type: integer
+    start: 35
+    end: 37
+    width: 3.0
+    label: Chronic condition indicator 6
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON7
+    type: integer
+    start: 38
+    end: 40
+    width: 3.0
+    label: Chronic condition indicator 7
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON8
+    type: integer
+    start: 41
+    end: 43
+    width: 3.0
+    label: Chronic condition indicator 8
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON9
+    type: integer
+    start: 44
+    end: 46
+    width: 3.0
+    label: Chronic condition indicator 9
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON10
+    type: integer
+    start: 47
+    end: 49
+    width: 3.0
+    label: Chronic condition indicator 10
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON11
+    type: integer
+    start: 50
+    end: 52
+    width: 3.0
+    label: Chronic condition indicator 11
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON12
+    type: integer
+    start: 53
+    end: 55
+    width: 3.0
+    label: Chronic condition indicator 12
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON13
+    type: integer
+    start: 56
+    end: 58
+    width: 3.0
+    label: Chronic condition indicator 13
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON14
+    type: integer
+    start: 59
+    end: 61
+    width: 3.0
+    label: Chronic condition indicator 14
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRON15
+    type: integer
+    start: 62
+    end: 64
+    width: 3.0
+    label: Chronic condition indicator 15
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB1
+    type: integer
+    start: 65
+    end: 67
+    width: 3.0
+    label: Chronic condition body system 1
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB2
+    type: integer
+    start: 68
+    end: 70
+    width: 3.0
+    label: Chronic condition body system 2
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB3
+    type: integer
+    start: 71
+    end: 73
+    width: 3.0
+    label: Chronic condition body system 3
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB4
+    type: integer
+    start: 74
+    end: 76
+    width: 3.0
+    label: Chronic condition body system 4
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB5
+    type: integer
+    start: 77
+    end: 79
+    width: 3.0
+    label: Chronic condition body system 5
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB6
+    type: integer
+    start: 80
+    end: 82
+    width: 3.0
+    label: Chronic condition body system 6
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB7
+    type: integer
+    start: 83
+    end: 85
+    width: 3.0
+    label: Chronic condition body system 7
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB8
+    type: integer
+    start: 86
+    end: 88
+    width: 3.0
+    label: Chronic condition body system 8
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB9
+    type: integer
+    start: 89
+    end: 91
+    width: 3.0
+    label: Chronic condition body system 9
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB10
+    type: integer
+    start: 92
+    end: 94
+    width: 3.0
+    label: Chronic condition body system 10
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB11
+    type: integer
+    start: 95
+    end: 97
+    width: 3.0
+    label: Chronic condition body system 11
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB12
+    type: integer
+    start: 98
+    end: 100
+    width: 3.0
+    label: Chronic condition body system 12
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB13
+    type: integer
+    start: 101
+    end: 103
+    width: 3.0
+    label: Chronic condition body system 13
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB14
+    type: integer
+    start: 104
+    end: 106
+    width: 3.0
+    label: Chronic condition body system 14
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: CHRONB15
+    type: integer
+    start: 107
+    end: 109
+    width: 3.0
+    label: Chronic condition body system 15
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS1
+    type: integer
+    start: 110
+    end: 112
+    width: 3.0
+    label: Procedure class 1
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS2
+    type: integer
+    start: 113
+    end: 115
+    width: 3.0
+    label: Procedure class 2
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS3
+    type: integer
+    start: 116
+    end: 118
+    width: 3.0
+    label: Procedure class 3
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS4
+    type: integer
+    start: 119
+    end: 121
+    width: 3.0
+    label: Procedure class 4
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS5
+    type: integer
+    start: 122
+    end: 124
+    width: 3.0
+    label: Procedure class 5
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS6
+    type: integer
+    start: 125
+    end: 127
+    width: 3.0
+    label: Procedure class 6
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS7
+    type: integer
+    start: 128
+    end: 130
+    width: 3.0
+    label: Procedure class 7
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS8
+    type: integer
+    start: 131
+    end: 133
+    width: 3.0
+    label: Procedure class 8
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS9
+    type: integer
+    start: 134
+    end: 136
+    width: 3.0
+    label: Procedure class 9
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS10
+    type: integer
+    start: 137
+    end: 139
+    width: 3.0
+    label: Procedure class 10
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS11
+    type: integer
+    start: 140
+    end: 142
+    width: 3.0
+    label: Procedure class 11
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS12
+    type: integer
+    start: 143
+    end: 145
+    width: 3.0
+    label: Procedure class 12
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS13
+    type: integer
+    start: 146
+    end: 148
+    width: 3.0
+    label: Procedure class 13
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS14
+    type: integer
+    start: 149
+    end: 151
+    width: 3.0
+    label: Procedure class 14
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PCLASS15
+    type: integer
+    start: 152
+    end: 154
+    width: 3.0
+    label: Procedure class 15
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+hospital:
+  file: StataLoad_NIS_2008_Hospital.Do
+  year: 2008
+  file_type: hospital
+  variable_count: 33
+  global_missing_values: ~
+  variables:
+  - name: AHAID
+    type: character
+    start: 1
+    end: 7
+    width: 7.0
+    label: AHA hospital identifier with the leading 6
+  - name: DISCWT
+    type: double
+    start: 8
+    end: 18
+    width: 11.0
+    label: Weight to discharges in AHA universe
+    missing_values:
+    - '-99.9999999'
+    - '-88.8888888'
+    - '-66.6666666'
+  - name: HFIPSSTCO
+    type: integer
+    start: 19
+    end: 23
+    width: 5.0
+    label: Hospital FIPS state/county code
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: H_CONTRL
+    type: integer
+    start: 24
+    end: 25
+    width: 2.0
+    label: Control/ownership of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSPADDR
+    type: character
+    start: 26
+    end: 55
+    width: 30.0
+    label: Hospital address from AHA Survey (Z011)
+  - name: HOSPCITY
+    type: character
+    start: 56
+    end: 75
+    width: 20.0
+    label: Hospital city from AHA Survey (Z012)
+  - name: HOSPID
+    type: integer
+    start: 76
+    end: 80
+    width: 5.0
+    label: HCUP hospital identification number
+  - name: HOSPNAME
+    type: character
+    start: 81
+    end: 110
+    width: 30.0
+    label: Hospital name from AHA Survey (Z000)
+  - name: HOSPST
+    type: character
+    start: 111
+    end: 112
+    width: 2.0
+    label: Hospital state postal code
+  - name: HOSPSTCO
+    type: integer
+    start: 113
+    end: 117
+    width: 5.0
+    label: Hospital modified FIPS state/county code
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: HOSPWT
+    type: double
+    start: 118
+    end: 128
+    width: 11.0
+    label: Weight to hospitals in AHA universe
+    missing_values:
+    - '-99.9999999'
+    - '-88.8888888'
+    - '-66.6666666'
+  - name: HOSPZIP
+    type: character
+    start: 129
+    end: 133
+    width: 5.0
+    label: Hospital ZIP Code from AHA Survey (Z014)
+  - name: HOSP_BEDSIZE
+    type: integer
+    start: 134
+    end: 135
+    width: 2.0
+    label: Bed size of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_CONTROL
+    type: integer
+    start: 136
+    end: 137
+    width: 2.0
+    label: Control/ownership of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_LOCATION
+    type: integer
+    start: 138
+    end: 139
+    width: 2.0
+    label: Location (urban/rural) of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_LOCTEACH
+    type: integer
+    start: 140
+    end: 141
+    width: 2.0
+    label: Location/teaching status of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_REGION
+    type: integer
+    start: 142
+    end: 143
+    width: 2.0
+    label: Region of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_TEACH
+    type: integer
+    start: 144
+    end: 145
+    width: 2.0
+    label: Teaching status of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: IDNUMBER
+    type: character
+    start: 146
+    end: 151
+    width: 6.0
+    label: AHA hospital identifier without the leading 6
+  - name: NIS_STRATUM
+    type: integer
+    start: 152
+    end: 155
+    width: 4.0
+    label: Stratum used to sample hospital
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: N_DISC_U
+    type: integer
+    start: 156
+    end: 163
+    width: 8.0
+    label: Number of AHA universe discharges in NIS_STRATUM
+    missing_values:
+    - '-9999999'
+    - '-8888888'
+    - '-6666666'
+  - name: N_HOSP_U
+    type: integer
+    start: 164
+    end: 167
+    width: 4.0
+    label: Number of AHA universe hospitals in NIS_STRATUM
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: S_DISC_U
+    type: integer
+    start: 168
+    end: 173
+    width: 6.0
+    label: Number of sample discharges in NIS_STRATUM
+    missing_values:
+    - '-99999'
+    - '-88888'
+    - '-66666'
+  - name: S_HOSP_U
+    type: integer
+    start: 174
+    end: 177
+    width: 4.0
+    label: Number of sample hospitals in NIS_STRATUM
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: TOTAL_DISC
+    type: integer
+    start: 178
+    end: 183
+    width: 6.0
+    label: Total number of discharges from this hospital in the NIS
+    missing_values:
+    - '-99999'
+    - '-88888'
+    - '-66666'
+  - name: YEAR
+    type: integer
+    start: 184
+    end: 187
+    width: 4.0
+    label: Calendar Year
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: HOSP_RNPCT
+    type: integer
+    start: 188
+    end: 190
+    width: 3.0
+    label: Percentage of RN among licensed nurses-H
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: HOSP_RNFTEAPD
+    type: double
+    start: 191
+    end: 194
+    width: 4.0
+    label: RN FTEs per 1000 adjusted patient days-H
+    missing_values:
+    - '-9.9'
+    - '-8.8'
+    - '-6.6'
+  - name: HOSP_LPNFTEAPD
+    type: double
+    start: 195
+    end: 198
+    width: 4.0
+    label: LPN FTEs per 1000 adjusted patient days-H
+    missing_values:
+    - '-9.9'
+    - '-8.8'
+    - '-6.6'
+  - name: HOSP_NAFTEAPD
+    type: double
+    start: 199
+    end: 202
+    width: 4.0
+    label: Nurse aides per 1000 adjusted patient days-H
+    missing_values:
+    - '-9.9'
+    - '-8.8'
+    - '-6.6'
+  - name: HOSP_OPSURGPCT
+    type: integer
+    start: 203
+    end: 205
+    width: 3.0
+    label: Percentage of all surgeries performed in outpatient setting-H
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: HOSP_MHSMEMBER
+    type: integer
+    start: 206
+    end: 207
+    width: 2.0
+    label: Hospital is part of multiple hospital system-H
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_MHSCLUSTER
+    type: integer
+    start: 208
+    end: 209
+    width: 2.0
+    label: AHA multiple hospital system cluster code-H
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+severity:
+  file: StataLoad_NIS_2008_Severity.Do
+  year: 2008
+  file_type: severity
+  variable_count: 40
+  global_missing_values: ~
+  variables:
+  - name: HOSPID
+    type: integer
+    start: 1
+    end: 5
+    width: 5.0
+    label: HCUP hospital identification number
+  - name: KEY
+    type: double
+    start: 6
+    end: 19
+    width: 14.0
+    label: HCUP record identifier
+  - name: APRDRG
+    type: integer
+    start: 20
+    end: 23
+    width: 4.0
+    label: All Patient Refined DRG
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: APRDRG_Risk_Mortality
+    type: integer
+    start: 24
+    end: 25
+    width: 2.0
+    label: 'All Patient Refined DRG: Risk of Mortality Subclass'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: APRDRG_Severity
+    type: integer
+    start: 26
+    end: 27
+    width: 2.0
+    label: 'All Patient Refined DRG: Severity of Illness Subclass'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: APSDRG
+    type: integer
+    start: 28
+    end: 32
+    width: 5.0
+    label: All-Payer Severity-adjusted DRG
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: APSDRG_Charge_Weight
+    type: double
+    start: 33
+    end: 42
+    width: 10.0
+    label: 'All-Payer Severity-adjusted DRG: Charge Weight'
+    missing_values:
+    - '-999.99999'
+    - '-888.88888'
+    - '-666.66666'
+  - name: APSDRG_LOS_Weight
+    type: double
+    start: 43
+    end: 52
+    width: 10.0
+    label: 'All-Payer Severity-adjusted DRG: Length of Stay Weight'
+    missing_values:
+    - '-999.99999'
+    - '-888.88888'
+    - '-666.66666'
+  - name: APSDRG_Mortality_Weight
+    type: double
+    start: 53
+    end: 62
+    width: 10.0
+    label: 'All-Payer Severity-adjusted DRG: Mortality Weight'
+    missing_values:
+    - '-999.99999'
+    - '-888.88888'
+    - '-666.66666'
+  - name: CM_AIDS
+    type: integer
+    start: 63
+    end: 64
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Acquired immune deficiency syndrome'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_ALCOHOL
+    type: integer
+    start: 65
+    end: 66
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Alcohol abuse'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_ANEMDEF
+    type: integer
+    start: 67
+    end: 68
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Deficiency anemias'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_ARTH
+    type: integer
+    start: 69
+    end: 70
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Rheumatoid arthritis/collagen vascular diseases'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_BLDLOSS
+    type: integer
+    start: 71
+    end: 72
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Chronic blood loss anemia'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_CHF
+    type: integer
+    start: 73
+    end: 74
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Congestive heart failure'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_CHRNLUNG
+    type: integer
+    start: 75
+    end: 76
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Chronic pulmonary disease'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_COAG
+    type: integer
+    start: 77
+    end: 78
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Coagulopathy'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_DEPRESS
+    type: integer
+    start: 79
+    end: 80
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Depression'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_DM
+    type: integer
+    start: 81
+    end: 82
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Diabetes, uncomplicated'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_DMCX
+    type: integer
+    start: 83
+    end: 84
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Diabetes with chronic complications'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_DRUG
+    type: integer
+    start: 85
+    end: 86
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Drug abuse'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_HTN_C
+    type: integer
+    start: 87
+    end: 88
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Hypertension (combine uncomplicated and complicated)'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_HYPOTHY
+    type: integer
+    start: 89
+    end: 90
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Hypothyroidism'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_LIVER
+    type: integer
+    start: 91
+    end: 92
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Liver disease'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_LYMPH
+    type: integer
+    start: 93
+    end: 94
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Lymphoma'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_LYTES
+    type: integer
+    start: 95
+    end: 96
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Fluid and electrolyte disorders'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_METS
+    type: integer
+    start: 97
+    end: 98
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Metastatic cancer'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_NEURO
+    type: integer
+    start: 99
+    end: 100
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Other neurological disorders'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_OBESE
+    type: integer
+    start: 101
+    end: 102
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Obesity'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_PARA
+    type: integer
+    start: 103
+    end: 104
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Paralysis'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_PERIVASC
+    type: integer
+    start: 105
+    end: 106
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Peripheral vascular disorders'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_PSYCH
+    type: integer
+    start: 107
+    end: 108
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Psychoses'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_PULMCIRC
+    type: integer
+    start: 109
+    end: 110
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Pulmonary circulation disorders'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_RENLFAIL
+    type: integer
+    start: 111
+    end: 112
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Renal failure'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_TUMOR
+    type: integer
+    start: 113
+    end: 114
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Solid tumor without metastasis'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_ULCER
+    type: integer
+    start: 115
+    end: 116
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Peptic ulcer disease excluding bleeding'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_VALVE
+    type: integer
+    start: 117
+    end: 118
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Valvular disease'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: CM_WGHTLOSS
+    type: integer
+    start: 119
+    end: 120
+    width: 2.0
+    label: 'AHRQ comorbidity measure: Weight loss'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DS_DX_Category1
+    type: character
+    start: 121
+    end: 125
+    width: 5.0
+    label: 'Disease Staging: Principal Disease Category'
+  - name: DS_Stage1
+    type: double
+    start: 126
+    end: 130
+    width: 5.0
+    label: 'Disease Staging: Principal Stage'
+    missing_values:
+    - '-9.99'
+    - '-8.88'
+    - '-6.66'

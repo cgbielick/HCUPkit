@@ -1,0 +1,637 @@
+dx_pr_grps:
+  file: StataLoad_NIS_2015Q4_DX_PR_GRPS.Do
+  year: 2015Q4
+  file_type: dx_pr_grps
+  variable_count: 76
+  global_missing_values: ~
+  variables:
+  - name: DRG
+    type: integer
+    start: 1
+    end: 3
+    width: 3.0
+    label: DRG in effect on discharge date
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DRG_NoPOA
+    type: integer
+    start: 4
+    end: 6
+    width: 3.0
+    label: DRG in use on discharge date, calculated without POA
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DRGVER
+    type: integer
+    start: 7
+    end: 8
+    width: 2.0
+    label: DRG grouper version used on discharge date
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DXVER
+    type: integer
+    start: 9
+    end: 10
+    width: 2.0
+    label: Diagnosis Version
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_NIS
+    type: integer
+    start: 11
+    end: 15
+    width: 5.0
+    label: NIS hospital number
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: I10_DX1
+    type: character
+    start: 16
+    end: 22
+    width: 7.0
+    label: ICD-10-CM Diagnosis 1
+  - name: I10_DX2
+    type: character
+    start: 23
+    end: 29
+    width: 7.0
+    label: ICD-10-CM Diagnosis 2
+  - name: I10_DX3
+    type: character
+    start: 30
+    end: 36
+    width: 7.0
+    label: ICD-10-CM Diagnosis 3
+  - name: I10_DX4
+    type: character
+    start: 37
+    end: 43
+    width: 7.0
+    label: ICD-10-CM Diagnosis 4
+  - name: I10_DX5
+    type: character
+    start: 44
+    end: 50
+    width: 7.0
+    label: ICD-10-CM Diagnosis 5
+  - name: I10_DX6
+    type: character
+    start: 51
+    end: 57
+    width: 7.0
+    label: ICD-10-CM Diagnosis 6
+  - name: I10_DX7
+    type: character
+    start: 58
+    end: 64
+    width: 7.0
+    label: ICD-10-CM Diagnosis 7
+  - name: I10_DX8
+    type: character
+    start: 65
+    end: 71
+    width: 7.0
+    label: ICD-10-CM Diagnosis 8
+  - name: I10_DX9
+    type: character
+    start: 72
+    end: 78
+    width: 7.0
+    label: ICD-10-CM Diagnosis 9
+  - name: I10_DX10
+    type: character
+    start: 79
+    end: 85
+    width: 7.0
+    label: ICD-10-CM Diagnosis 10
+  - name: I10_DX11
+    type: character
+    start: 86
+    end: 92
+    width: 7.0
+    label: ICD-10-CM Diagnosis 11
+  - name: I10_DX12
+    type: character
+    start: 93
+    end: 99
+    width: 7.0
+    label: ICD-10-CM Diagnosis 12
+  - name: I10_DX13
+    type: character
+    start: 100
+    end: 106
+    width: 7.0
+    label: ICD-10-CM Diagnosis 13
+  - name: I10_DX14
+    type: character
+    start: 107
+    end: 113
+    width: 7.0
+    label: ICD-10-CM Diagnosis 14
+  - name: I10_DX15
+    type: character
+    start: 114
+    end: 120
+    width: 7.0
+    label: ICD-10-CM Diagnosis 15
+  - name: I10_DX16
+    type: character
+    start: 121
+    end: 127
+    width: 7.0
+    label: ICD-10-CM Diagnosis 16
+  - name: I10_DX17
+    type: character
+    start: 128
+    end: 134
+    width: 7.0
+    label: ICD-10-CM Diagnosis 17
+  - name: I10_DX18
+    type: character
+    start: 135
+    end: 141
+    width: 7.0
+    label: ICD-10-CM Diagnosis 18
+  - name: I10_DX19
+    type: character
+    start: 142
+    end: 148
+    width: 7.0
+    label: ICD-10-CM Diagnosis 19
+  - name: I10_DX20
+    type: character
+    start: 149
+    end: 155
+    width: 7.0
+    label: ICD-10-CM Diagnosis 20
+  - name: I10_DX21
+    type: character
+    start: 156
+    end: 162
+    width: 7.0
+    label: ICD-10-CM Diagnosis 21
+  - name: I10_DX22
+    type: character
+    start: 163
+    end: 169
+    width: 7.0
+    label: ICD-10-CM Diagnosis 22
+  - name: I10_DX23
+    type: character
+    start: 170
+    end: 176
+    width: 7.0
+    label: ICD-10-CM Diagnosis 23
+  - name: I10_DX24
+    type: character
+    start: 177
+    end: 183
+    width: 7.0
+    label: ICD-10-CM Diagnosis 24
+  - name: I10_DX25
+    type: character
+    start: 184
+    end: 190
+    width: 7.0
+    label: ICD-10-CM Diagnosis 25
+  - name: I10_DX26
+    type: character
+    start: 191
+    end: 197
+    width: 7.0
+    label: ICD-10-CM Diagnosis 26
+  - name: I10_DX27
+    type: character
+    start: 198
+    end: 204
+    width: 7.0
+    label: ICD-10-CM Diagnosis 27
+  - name: I10_DX28
+    type: character
+    start: 205
+    end: 211
+    width: 7.0
+    label: ICD-10-CM Diagnosis 28
+  - name: I10_DX29
+    type: character
+    start: 212
+    end: 218
+    width: 7.0
+    label: ICD-10-CM Diagnosis 29
+  - name: I10_DX30
+    type: character
+    start: 219
+    end: 225
+    width: 7.0
+    label: ICD-10-CM Diagnosis 30
+  - name: I10_ECAUSE1
+    type: character
+    start: 226
+    end: 232
+    width: 7.0
+    label: ICD-10-CM External cause 1
+  - name: I10_ECAUSE2
+    type: character
+    start: 233
+    end: 239
+    width: 7.0
+    label: ICD-10-CM External cause 2
+  - name: I10_ECAUSE3
+    type: character
+    start: 240
+    end: 246
+    width: 7.0
+    label: ICD-10-CM External cause 3
+  - name: I10_ECAUSE4
+    type: character
+    start: 247
+    end: 253
+    width: 7.0
+    label: ICD-10-CM External cause 4
+  - name: I10_NDX
+    type: integer
+    start: 254
+    end: 255
+    width: 2.0
+    label: ICD-10-CM Number of diagnoses on this record
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: I10_NECAUSE
+    type: integer
+    start: 256
+    end: 258
+    width: 3.0
+    label: ICD-10-CM Number of external cause codes on this record
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: I10_NPR
+    type: integer
+    start: 259
+    end: 260
+    width: 2.0
+    label: ICD-10-PCS Number of procedures on this record
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: I10_PR1
+    type: character
+    start: 261
+    end: 267
+    width: 7.0
+    label: ICD-10-PCS Procedure 1
+  - name: I10_PR2
+    type: character
+    start: 268
+    end: 274
+    width: 7.0
+    label: ICD-10-PCS Procedure 2
+  - name: I10_PR3
+    type: character
+    start: 275
+    end: 281
+    width: 7.0
+    label: ICD-10-PCS Procedure 3
+  - name: I10_PR4
+    type: character
+    start: 282
+    end: 288
+    width: 7.0
+    label: ICD-10-PCS Procedure 4
+  - name: I10_PR5
+    type: character
+    start: 289
+    end: 295
+    width: 7.0
+    label: ICD-10-PCS Procedure 5
+  - name: I10_PR6
+    type: character
+    start: 296
+    end: 302
+    width: 7.0
+    label: ICD-10-PCS Procedure 6
+  - name: I10_PR7
+    type: character
+    start: 303
+    end: 309
+    width: 7.0
+    label: ICD-10-PCS Procedure 7
+  - name: I10_PR8
+    type: character
+    start: 310
+    end: 316
+    width: 7.0
+    label: ICD-10-PCS Procedure 8
+  - name: I10_PR9
+    type: character
+    start: 317
+    end: 323
+    width: 7.0
+    label: ICD-10-PCS Procedure 9
+  - name: I10_PR10
+    type: character
+    start: 324
+    end: 330
+    width: 7.0
+    label: ICD-10-PCS Procedure 10
+  - name: I10_PR11
+    type: character
+    start: 331
+    end: 337
+    width: 7.0
+    label: ICD-10-PCS Procedure 11
+  - name: I10_PR12
+    type: character
+    start: 338
+    end: 344
+    width: 7.0
+    label: ICD-10-PCS Procedure 12
+  - name: I10_PR13
+    type: character
+    start: 345
+    end: 351
+    width: 7.0
+    label: ICD-10-PCS Procedure 13
+  - name: I10_PR14
+    type: character
+    start: 352
+    end: 358
+    width: 7.0
+    label: ICD-10-PCS Procedure 14
+  - name: I10_PR15
+    type: character
+    start: 359
+    end: 365
+    width: 7.0
+    label: ICD-10-PCS Procedure 15
+  - name: KEY_NIS
+    type: double
+    start: 366
+    end: 375
+    width: 10.0
+    label: NIS record number
+    missing_values:
+    - '-999999999'
+    - '-888888888'
+    - '-666666666'
+  - name: MDC
+    type: integer
+    start: 376
+    end: 377
+    width: 2.0
+    label: MDC in effect on discharge date
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: MDC_NoPOA
+    type: integer
+    start: 378
+    end: 379
+    width: 2.0
+    label: MDC in use on discharge date, calculated without POA
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: PRDAY1
+    type: integer
+    start: 380
+    end: 382
+    width: 3.0
+    label: Number of days from admission to I10_PR1
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY2
+    type: integer
+    start: 383
+    end: 385
+    width: 3.0
+    label: Number of days from admission to I10_PR2
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY3
+    type: integer
+    start: 386
+    end: 388
+    width: 3.0
+    label: Number of days from admission to I10_PR3
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY4
+    type: integer
+    start: 389
+    end: 391
+    width: 3.0
+    label: Number of days from admission to I10_PR4
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY5
+    type: integer
+    start: 392
+    end: 394
+    width: 3.0
+    label: Number of days from admission to I10_PR5
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY6
+    type: integer
+    start: 395
+    end: 397
+    width: 3.0
+    label: Number of days from admission to I10_PR6
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY7
+    type: integer
+    start: 398
+    end: 400
+    width: 3.0
+    label: Number of days from admission to I10_PR7
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY8
+    type: integer
+    start: 401
+    end: 403
+    width: 3.0
+    label: Number of days from admission to I10_PR8
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY9
+    type: integer
+    start: 404
+    end: 406
+    width: 3.0
+    label: Number of days from admission to I10_PR9
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY10
+    type: integer
+    start: 407
+    end: 409
+    width: 3.0
+    label: Number of days from admission to I10_PR10
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY11
+    type: integer
+    start: 410
+    end: 412
+    width: 3.0
+    label: Number of days from admission to I10_PR11
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY12
+    type: integer
+    start: 413
+    end: 415
+    width: 3.0
+    label: Number of days from admission to I10_PR12
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY13
+    type: integer
+    start: 416
+    end: 418
+    width: 3.0
+    label: Number of days from admission to I10_PR13
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY14
+    type: integer
+    start: 419
+    end: 421
+    width: 3.0
+    label: Number of days from admission to I10_PR14
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRDAY15
+    type: integer
+    start: 422
+    end: 424
+    width: 3.0
+    label: Number of days from admission to I10_PR15
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRVER
+    type: integer
+    start: 425
+    end: 426
+    width: 2.0
+    label: Procedure Version
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+severity:
+  file: StataLoad_NIS_2015Q4_Severity.Do
+  year: 2015Q4
+  file_type: severity
+  variable_count: 5
+  global_missing_values: ~
+  variables:
+  - name: APRDRG
+    type: integer
+    start: 1
+    end: 4
+    width: 4.0
+    label: All Patient Refined DRG
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: APRDRG_Risk_Mortality
+    type: integer
+    start: 5
+    end: 6
+    width: 2.0
+    label: 'All Patient Refined DRG: Risk of Mortality Subclass'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: APRDRG_Severity
+    type: integer
+    start: 7
+    end: 8
+    width: 2.0
+    label: 'All Patient Refined DRG: Severity of Illness Subclass'
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_NIS
+    type: integer
+    start: 9
+    end: 13
+    width: 5.0
+    label: NIS hospital number
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: KEY_NIS
+    type: double
+    start: 14
+    end: 23
+    width: 10.0
+    label: NIS record number
+    missing_values:
+    - '-999999999'
+    - '-888888888'
+    - '-666666666'

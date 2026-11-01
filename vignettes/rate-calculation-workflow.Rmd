@@ -1,0 +1,347 @@
+---
+title: "Rate Calculation Workflow with HCUPkit"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Rate Calculation Workflow with HCUPkit}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+## Overview
+
+This vignette demonstrates how to calculate population-based rates using HCUPkit.
+The workflow takes survey-weighted summaries (from srvyr) and CDC denominator data
+to produce hospitalization and mortality rates with confidence intervals.
+
+**Key steps:**
+
+1. Load CDC Atlas Plus denominator files
+2. Prepare denominators (regional or national aggregation)
+3. Calculate annual rates
+4. Calculate quarterly rates (with interpolation)
+5. Create publication-ready tables
+
+## Prerequisites
+
+Before calculating rates, you need:
+
+- **Survey summaries**: Output from srvyr containing weighted counts and standard errors
+  (e.g., `n_condition`, `n_condition_se`, `n_deaths`, `n_deaths_se`)
+- **CDC denominator files**: Bundled with HCUPkit in `inst/extdata/denominators/`
+
+```{r load-packages}
+library(HCUPkit)
+library(data.table)
+```
+
+## Step 1: Load CDC Denominators
+
+HCUPkit includes CDC Atlas Plus HIV prevalence data. The `load_all_denominators()`
+function loads all available denominator files:
+
+```{r load-denominators}
+# Load all CDC denominator files
+denominators <- load_all_denominators()
+
+# View what's available
+names(denominators)
+# [1] "region" "age" "sex" "race"
+```
+Each element contains HIV prevalence by different stratifications:
+
+- `region`: By US Census region (Northeast, Midwest, South, West)
+- `age`: By age group
+- `sex`: By sex
+- `race`: By race/ethnicity
+
+### CDC File Format
+
+The CDC Atlas Plus files have a multi-line header format. `load_cdc_denominator()`
+handles this automatically by detecting the header row containing "Indicator".
+
+## Step 2: Prepare Denominators
+
+Use `prepare_denominators()` to create analysis-ready denominator data:
+
+```{r prepare-denominators}
+# Regional denominators (one row per year-region)
+regional_denom <- prepare_denominators(
+  denom_data = denominators$region,
+  geography_level = "region"
+)
+
+head(regional_denom)
+#    year    region pwh_population
+# 1: 2011 Northeast         210728
+# 2: 2011   Midwest          98799
+# 3: 2011     South         398637
+# 4: 2011      West         194155
+# ...
+
+# National denominators (one row per year)
+national_denom <- prepare_denominators(
+  denom_data = denominators$region,
+  geography_level = "national"
+)
+
+head(national_denom)
+#    year pwh_population
+# 1: 2011         902319
+# 2: 2012         929089
+# ...
+```
+
+### Stratified Denominators
+
+For demographic-stratified analyses, use `prepare_stratified_denominators()`:
+
+```{r stratified-denominators}
+# Age-stratified denominators
+age_denom <- prepare_stratified_denominators(
+  denom_data = denominators$age,
+  strata_var = "Age Group"
+)
+
+# Returns list with regional and national versions
+names(age_denom)
+# [1] "regional" "national"
+```
+
+## Step 3: Calculate Annual Rates
+
+The `calculate_annual_rates()` function joins survey summaries to denominators
+and calculates rates with confidence intervals:
+```{r annual-rates}
+# Assume you have survey summaries from srvyr
+# with columns: YEAR, REGION, condition, n_condition, n_condition_se, n_deaths, n_deaths_se
+
+regional_rates <- calculate_annual_rates(
+  numerator_data = regional_summaries,
+  denominator_data = regional_denom,
+  strata_vars = c("YEAR", "REGION"),
+  numerator_var = "n_condition",
+  se_var = "n_condition_se",
+  denom_var = "pwh_population",
+  multiplier = 100000,
+  calculate_mortality = TRUE
+)
+
+head(regional_rates)
+#    YEAR  REGION condition n_condition pwh_population hosp_rate hosp_rate_ci_lower hosp_rate_ci_upper
+# 1: 2011 Midwest       PJP         719          98799     727.8              440.3             1015.3
+# ...
+```
+
+### Output Columns
+
+The function adds these columns:
+
+- `hosp_rate`: Hospitalization rate per 100,000 PWH
+- `hosp_rate_ci_lower`: Lower 95% confidence bound
+- `hosp_rate_ci_upper`: Upper 95% confidence bound
+- `mortality_rate`: Mortality rate (if `calculate_mortality = TRUE`)
+- `mortality_rate_ci_lower`, `mortality_rate_ci_upper`
+
+### National Rates
+
+For national rates, use `YEAR` only as the strata variable:
+
+```{r national-rates}
+national_rates <- calculate_annual_rates(
+  numerator_data = national_summaries,
+  denominator_data = national_denom,
+  strata_vars = c("YEAR"),
+  calculate_mortality = TRUE
+)
+```
+
+## Step 4: Calculate Quarterly Rates
+
+NIS provides quarterly discharge data, but CDC denominators are annual. The
+`calculate_quarterly_rates()` function handles this by interpolating denominators:
+
+```{r quarterly-rates}
+# Quarterly summaries should have YEAR and DQTR columns
+quarterly_rates <- calculate_quarterly_rates(
+  quarterly_summaries = quarterly_data,
+  annual_denominators = national_denom,
+  interpolation_method = "spline",  # or "linear"
+  year_col = "YEAR",
+  quarter_col = "DQTR",
+  multiplier = 100000,
+  calculate_mortality = TRUE
+)
+
+head(quarterly_rates)
+#    YEAR DQTR condition quarterly_pwh hosp_rate hosp_rate_ci_lower hosp_rate_ci_upper
+# 1: 2011    1       PJP        224500     845.2              720.1              970.3
+# ...
+```
+
+### Interpolation Methods
+
+- `"spline"`: Cubic spline interpolation (smoother, recommended)
+- `"linear"`: Linear interpolation between annual values
+
+The interpolated denominator is stored in `quarterly_pwh`.
+
+## Step 5: Create Publication Tables
+
+Use `make_rate_table()` to create manuscript-ready tables:
+
+```{r rate-table}
+# Basic rate table
+rate_table <- make_rate_table(
+  rates_data = national_rates,
+  conditions = c("anyOI", "PJP", "candida_eso", "cryptococcosis"),
+  rate_type = "both",        # "hospitalization", "mortality", or "both"
+  include_trend = TRUE,       # Add trend p-values
+  digits = 1
+)
+
+# Export to Word
+export_table(rate_table, "Table2_rates.docx")
+```
+
+### Rate Formatting
+
+Rates are formatted as: `rate (CI_lower - CI_upper)`
+
+Example: `1,286.2 (1,168.5 - 1,403.9)`
+
+Trend p-values use quasi-Poisson regression. Values < 0.001 display as "<0.001".
+
+## Complete Example
+
+Here's a full workflow from summaries to rates:
+
+```{r complete-example}
+library(HCUPkit)
+library(data.table)
+
+# ============================================================================
+# SETUP
+# ============================================================================
+
+summary_path <- "data/summaries"
+output_path <- "data/rates"
+dir.create(output_path, showWarnings = FALSE, recursive = TRUE)
+
+# ============================================================================
+# LOAD DENOMINATORS
+# ============================================================================
+
+denominators <- load_all_denominators()
+
+regional_denom <- prepare_denominators(
+  denom_data = denominators$region,
+  geography_level = "region"
+)
+
+national_denom <- prepare_denominators(
+  denom_data = denominators$region,
+  geography_level = "national"
+)
+
+# ============================================================================
+# LOAD SUMMARIES (from srvyr analysis)
+# ============================================================================
+
+national_summaries <- readRDS(file.path(summary_path, "national_oi_summaries.rds"))
+regional_summaries <- readRDS(file.path(summary_path, "regional_oi_summaries.rds"))
+quarterly_summaries <- readRDS(file.path(summary_path, "quarterly_oi_summaries.rds"))
+
+# ============================================================================
+# CALCULATE RATES
+# ============================================================================
+
+# National annual rates
+national_rates <- calculate_annual_rates(
+  numerator_data = national_summaries,
+  denominator_data = national_denom,
+  strata_vars = c("YEAR"),
+  multiplier = 100000,
+  calculate_mortality = TRUE
+)
+
+# Regional annual rates
+regional_rates <- calculate_annual_rates(
+  numerator_data = regional_summaries,
+  denominator_data = regional_denom,
+  strata_vars = c("YEAR", "REGION"),
+  multiplier = 100000,
+  calculate_mortality = TRUE
+)
+
+# Quarterly rates (with interpolated denominators)
+quarterly_rates <- calculate_quarterly_rates(
+  quarterly_summaries = quarterly_summaries,
+  annual_denominators = national_denom,
+  interpolation_method = "spline",
+  multiplier = 100000,
+  calculate_mortality = TRUE
+)
+
+# ============================================================================
+# SAVE OUTPUTS
+# ============================================================================
+
+saveRDS(national_rates, file.path(output_path, "national_rates.rds"))
+saveRDS(regional_rates, file.path(output_path, "regional_rates.rds"))
+saveRDS(quarterly_rates, file.path(output_path, "quarterly_rates.rds"))
+
+# ============================================================================
+# CREATE TABLES
+# ============================================================================
+
+# Rate trend table for manuscript
+rate_table <- make_rate_table(
+  rates_data = national_rates,
+  rate_type = "both",
+  include_trend = TRUE
+)
+
+export_table(rate_table, file.path(output_path, "Table2_rate_trends.docx"))
+```
+
+## Understanding Rate Calculations
+
+### Formula
+
+Rates are calculated as:
+
+$$\text{Rate} = \frac{\text{Numerator}}{\text{Denominator}} \times \text{Multiplier}$$
+
+With standard error:
+
+$$SE_{rate} = \frac{SE_{numerator}}{\text{Denominator}} \times \text{Multiplier}$$
+
+And 95% confidence interval:
+
+$$CI = \text{Rate} \pm 1.96 \times SE_{rate}$$
+
+Lower bounds are floored at 0 (rates cannot be negative).
+
+### Denominator Source
+
+The bundled CDC Atlas Plus data provides HIV prevalence (people living with HIV)
+by region and year. This serves as the denominator for calculating rates per
+100,000 people with HIV (PWH).
+
+## HCUP Data Use Agreement
+
+All rate calculations using HCUP data must comply with the Data Use Agreement:
+
+- Suppress rates based on cells with <=10 unweighted observations
+- Do not publish rates that could identify individual hospitals
+- Cite HCUP data sources appropriately
+
+See the full DUA from AHRQ for complete requirements.

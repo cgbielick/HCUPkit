@@ -1,0 +1,363 @@
+---
+title: "Survey Analysis Workflow with HCUPkit"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Survey Analysis Workflow with HCUPkit}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+
+## Overview
+This vignette demonstrates the core workflow for analyzing HCUP NIS data with
+HCUPkit:
+
+1. Create a survey design object from parquet files
+2. Perform survey-weighted analyses using srvyr
+3. Manage memory for large datasets
+
+## Prerequisites
+
+Before using this workflow, you need:
+
+- **Flagged parquet files**: NIS data that has been processed through the flagging
+  pipeline (using `flag_nis()`) and saved as parquet files
+- **Required packages**: srvyr, survey, dplyr
+
+```{r load-packages}
+library(HCUPkit)
+library(srvyr)
+library(survey)
+library(dplyr)
+```
+
+## Step 1: Create Survey Design Object
+
+The `process_parquet_to_survey()` function loads all parquet files from a directory,
+combines them, and creates a properly weighted survey design object.
+
+### Basic Usage (Beginners)
+
+For most use cases, you only need to specify the input directory:
+
+```{r basic-survey}
+survey_obj <- process_parquet_to_survey(
+  parquet_dir = "path/to/flagged_lean"
+)
+```
+
+This will:
+
+- Load all parquet files in the directory
+- Combine them into a single dataset
+- Create a survey design with proper stratification and clustering
+- Handle the 2012 NIS redesign automatically (trend weights)
+
+### Advanced Usage
+
+For more control, you can specify additional parameters:
+```{r advanced-survey}
+survey_obj <- process_parquet_to_survey(
+  parquet_dir = "path/to/flagged_lean",
+  output_file = "path/to/output/my_survey.rds",
+  years = 2016:2019,
+  col_select = c("KEY", "YEAR", "AGE", "FEMALE", "RACE", "HIV", "anyOI",
+                 "DISCWT", "NIS_STRATUM", "HOSPID_final"),
+  subset_formula = ~ HIV == 1,
+  parallel = TRUE,
+  num_cores = 8,
+  verbose = TRUE
+)
+```
+
+**Parameter notes:**
+
+- `output_file`: Where to save the survey object (.rds format)
+- `years`: Filter to specific years before loading (saves memory)
+- `col_select`: Load only needed columns (saves memory)
+- `subset_formula`: Subset data using formula syntax (e.g., `~ AGE >= 18`)
+- `parallel`: Use parallel processing for loading (recommended for large files)
+- `num_cores`: Number of cores for parallel loading
+
+## Step 2: Survey-Weighted Analysis
+
+The survey object works with srvyr/dplyr syntax. All estimates are properly weighted.
+
+### Overall Estimates
+
+```{r overall-estimates}
+# Weighted counts and proportions
+hiv_overall <- survey_obj %>%
+  summarise(
+    n_hiv = survey_total(HIV == 1, na.rm = TRUE),
+    n_total = survey_total(1),
+    pct_hiv = survey_mean(HIV == 1, na.rm = TRUE) * 100
+  )
+
+print(hiv_overall)
+```
+
+The output includes point estimates and standard errors (columns ending in `_se`).
+
+### Stratified Estimates
+
+Use `group_by()` before `summarise()` for stratified analyses:
+```{r stratified-estimates}
+# By year
+hiv_by_year <- survey_obj %>%
+  group_by(YEAR) %>%
+  summarise(
+    n_hiv = survey_total(HIV == 1, na.rm = TRUE),
+    n_total = survey_total(1),
+    pct_hiv = survey_mean(HIV == 1, na.rm = TRUE) * 100
+  ) %>%
+  arrange(YEAR)
+
+# By region
+hiv_by_region <- survey_obj %>%
+  group_by(REGION) %>%
+  summarise(
+    n_hiv = survey_total(HIV == 1, na.rm = TRUE),
+    pct_hiv = survey_mean(HIV == 1, na.rm = TRUE) * 100
+  )
+```
+
+### Subsetting After Creation
+
+Use `filter()` to analyze subgroups:
+
+```{r filter-subsets}
+# Analysis among HIV-associated hospitalizations only
+oi_among_hiv <- survey_obj %>%
+  filter(HIV == 1) %>%
+  summarise(
+    n_oi = survey_total(anyOI == 1, na.rm = TRUE),
+    pct_oi = survey_mean(anyOI == 1, na.rm = TRUE) * 100
+  )
+
+# Complete case analysis
+survey_complete <- survey_obj %>%
+  filter(!is.na(AGE) & !is.na(FEMALE) & !is.na(RACE))
+
+hiv_complete <- survey_complete %>%
+  group_by(YEAR) %>%
+  summarise(
+    pct_hiv = survey_mean(HIV == 1, na.rm = TRUE) * 100
+  )
+```
+
+## Step 3: Memory Management
+
+NIS data is large. Clean up intermediate objects as you go:
+
+```{r memory-management}
+# After each analysis section
+rm(hiv_overall)
+gc(verbose = FALSE)
+
+# Check memory-efficient patterns for missing data
+n_missing <- sum(
+  is.na(survey_obj$variables$AGE) |
+  is.na(survey_obj$variables$FEMALE)
+)
+
+# Final cleanup - keep only what you need
+rm(list = setdiff(ls(), c("survey_obj", "final_results")))
+gc()
+```
+
+## Understanding Trend Weights (2012 Redesign)
+
+If your data spans 2011-2012, you may see messages about observations with zero
+weights. This is expected behavior from HCUP's trend weights methodology.
+
+```{r trend-weights}
+# Inspect trend weight exclusions
+inspect_trend_weights(survey_obj)
+```
+The 2012 NIS redesign changed from hospital-level to discharge-level sampling.
+HCUP provides trend weights that assign DISCWT=0 to hospitals without post-2012
+comparators, enabling valid trend analyses across the transition.
+
+See the HCUP documentation for details on the 2012 NIS redesign.
+
+## Complete Example
+
+Here's a full workflow combining all steps:
+
+```{r complete-example}
+library(HCUPkit)
+library(srvyr)
+library(dplyr)
+
+# Setup paths
+parquet_dir <- "data/flagged_lean"
+output_file <- "data/survey/nis_survey.rds"
+
+# Create survey object
+survey_obj <- process_parquet_to_survey(
+  parquet_dir = parquet_dir,
+  output_file = output_file,
+  parallel = TRUE,
+  num_cores = min(16, parallel::detectCores() - 2),
+  verbose = TRUE
+)
+
+# Quick summary
+n_obs <- nrow(survey_obj$variables)
+years <- range(survey_obj$variables$YEAR)
+message("Loaded ", format(n_obs, big.mark = ","), " observations")
+message("Years: ", years[1], "-", years[2])
+
+# Overall prevalence
+hiv_overall <- survey_obj %>%
+  summarise(
+    n_hiv = survey_total(HIV == 1, na.rm = TRUE),
+    pct_hiv = survey_mean(HIV == 1, na.rm = TRUE) * 100
+  )
+message("HIV prevalence: ", sprintf("%.3f%%", hiv_overall$pct_hiv))
+rm(hiv_overall); gc(verbose = FALSE)
+
+# By year
+hiv_by_year <- survey_obj %>%
+  group_by(YEAR) %>%
+  summarise(
+    pct_hiv = survey_mean(HIV == 1, na.rm = TRUE) * 100
+  ) %>%
+  arrange(YEAR)
+print(as.data.frame(hiv_by_year))
+rm(hiv_by_year); gc(verbose = FALSE)
+
+# Cleanup
+rm(list = setdiff(ls(), "survey_obj"))
+gc()
+```
+
+## Step 4: Condition Summaries
+
+For multi-condition analyses (e.g., opportunistic infections), use
+`calculate_survey_summaries()` instead of writing repetitive `summarise()` calls.
+
+### Using Condition Helpers
+
+```{r condition-helpers}
+# Get pre-defined condition names
+hcup_conditions("oi")
+# Returns all 13 OI conditions: candida_lung, candida_eso, coccidioidomycosis,
+# cryptococcosis, cryptosporidiosis, cytomegalovirus, histoplasmosis,
+# isosporiasis, dissem_MAC, PJP, toxoplasmosis, TB, anyOI
+
+# Get subsets by category
+hcup_conditions("oi_fungal")   # PJP, candida, cocci, crypto, histo
+hcup_conditions("oi_bacterial") # TB, dissem_MAC
+hcup_conditions("oi_parasitic") # toxo, cryptosporidiosis, isosporiasis
+hcup_conditions("oi_viral")     # CMV
+
+# Exclude the aggregate flag
+hcup_conditions("oi", include_any = FALSE)
+```
+
+### Calculating Summaries
+
+```{r calculate-summaries}
+# National summaries by year
+national_summaries <- calculate_survey_summaries(
+  survey_obj = hiv_survey,
+  conditions = hcup_conditions("oi"),
+  by_vars = "YEAR"
+)
+
+# Regional summaries
+regional_summaries <- calculate_survey_summaries(
+  survey_obj = hiv_survey,
+  conditions = c("PJP", "cryptococcosis", "anyOI"),
+  by_vars = c("YEAR", "REGION"),
+  death_var = "DIED"  # Include mortality
+)
+
+# Quarterly summaries (for time series)
+quarterly_summaries <- calculate_survey_summaries(
+  survey_obj = hiv_survey %>% filter(!is.na(DQTR)),
+  conditions = "anyOI",
+  by_vars = c("YEAR", "DQTR")
+)
+```
+
+The output is a data.table with columns:
+- `YEAR`, `REGION`, etc. (stratification variables)
+- `condition` (condition name)
+- `n_unweighted` (unweighted count for DUA compliance)
+- `n_condition`, `n_condition_se` (weighted total and SE)
+- `n_deaths`, `n_deaths_se` (if death_var specified)
+- `dua_flag` (TRUE if cell requires suppression)
+
+## HCUP Data Use Agreement Compliance
+
+All analyses using HCUP data must comply with the Data Use Agreement:
+- Suppress cells with <=10 unweighted observations
+- Do not publish state or hospital identifiers
+- Cite HCUP data sources appropriately
+
+### Automatic DUA Checking
+
+`calculate_survey_summaries()` automatically checks cell sizes:
+
+```{r dua-auto-check}
+# Warns about small cells, adds dua_flag column
+summaries <- calculate_survey_summaries(
+  survey_obj = hiv_survey,
+  conditions = hcup_conditions("oi"),
+  by_vars = c("YEAR", "REGION"),
+  check_dua = TRUE  # default
+)
+
+# View flagged cells
+summaries[summaries$dua_flag == TRUE, ]
+```
+### Automatic Suppression
+
+To automatically replace small cell values with NA:
+
+```{r dua-suppress}
+# Suppress small cells automatically
+summaries_safe <- calculate_survey_summaries(
+  survey_obj = hiv_survey,
+  conditions = hcup_conditions("oi"),
+  by_vars = c("YEAR", "REGION"),
+  suppress_small_cells = TRUE,  # Set values to NA
+  min_cell_size = 10            # HCUP requirement
+)
+```
+
+### Standalone DUA Checking
+
+For existing results tables:
+
+```{r dua-standalone}
+# Check any data.frame for DUA compliance
+checked <- check_dua_compliance(
+  data = my_results,
+  count_var = "n_unweighted",
+  min_cell_size = 10,
+  suppress = TRUE  # Replace with NA
+)
+
+# Cells needing suppression are flagged
+table(checked$dua_flag)
+```
+
+**Important**: Back-calculation prevention matters. If one cell in a mutually
+exclusive category is suppressed (e.g., Female count), the complementary cell
+(Male count) may also need suppression to prevent deriving the suppressed
+value from: Male = Total - Female. `check_table1_dua()` detects complementary
+suppression needs automatically.
+
+See the full DUA from AHRQ for complete requirements.

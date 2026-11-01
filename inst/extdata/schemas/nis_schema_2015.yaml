@@ -1,0 +1,413 @@
+core:
+  file: StataLoad_NIS_2015_Core.Do
+  year: 2015
+  file_type: core
+  variable_count: 24
+  global_missing_values: ~
+  variables:
+  - name: AGE
+    type: integer
+    start: 1
+    end: 3
+    width: 3.0
+    label: Age in years at admission
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: AGE_NEONATE
+    type: integer
+    start: 4
+    end: 5
+    width: 2.0
+    label: Neonatal age (first 28 days after birth) indicator
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: AMONTH
+    type: integer
+    start: 6
+    end: 7
+    width: 2.0
+    label: Admission month
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: AWEEKEND
+    type: integer
+    start: 8
+    end: 9
+    width: 2.0
+    label: Admission day is a weekend
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DIED
+    type: integer
+    start: 10
+    end: 11
+    width: 2.0
+    label: Died during hospitalization
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DISCWT
+    type: double
+    start: 12
+    end: 22
+    width: 11.0
+    label: NIS discharge weight
+    missing_values:
+    - '-99.9999999'
+    - '-88.8888888'
+    - '-66.6666666'
+  - name: DISPUNIFORM
+    type: integer
+    start: 23
+    end: 24
+    width: 2.0
+    label: Disposition of patient (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DQTR
+    type: integer
+    start: 25
+    end: 26
+    width: 2.0
+    label: Discharge quarter
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: ELECTIVE
+    type: integer
+    start: 27
+    end: 28
+    width: 2.0
+    label: Elective versus non-elective admission
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: FEMALE
+    type: integer
+    start: 29
+    end: 30
+    width: 2.0
+    label: Indicator of sex
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HCUP_ED
+    type: integer
+    start: 31
+    end: 33
+    width: 3.0
+    label: HCUP Emergency Department service indicator
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: HOSP_DIVISION
+    type: integer
+    start: 34
+    end: 35
+    width: 2.0
+    label: Census Division of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_NIS
+    type: integer
+    start: 36
+    end: 40
+    width: 5.0
+    label: NIS hospital number
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: KEY_NIS
+    type: double
+    start: 41
+    end: 50
+    width: 10.0
+    label: NIS record number
+    missing_values:
+    - '-999999999'
+    - '-888888888'
+    - '-666666666'
+  - name: LOS
+    type: integer
+    start: 51
+    end: 55
+    width: 5.0
+    label: Length of stay (cleaned)
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: NIS_STRATUM
+    type: integer
+    start: 56
+    end: 59
+    width: 4.0
+    label: NIS hospital stratum
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: PAY1
+    type: integer
+    start: 60
+    end: 61
+    width: 2.0
+    label: Primary expected payer (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: PL_NCHS
+    type: integer
+    start: 62
+    end: 64
+    width: 3.0
+    label: 'Patient Location: NCHS Urban-Rural Code'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: RACE
+    type: integer
+    start: 65
+    end: 66
+    width: 2.0
+    label: Race (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: TOTCHG
+    type: double
+    start: 67
+    end: 76
+    width: 10.0
+    label: Total charges (cleaned)
+    missing_values:
+    - '-999999999'
+    - '-888888888'
+    - '-666666666'
+  - name: TRAN_IN
+    type: integer
+    start: 77
+    end: 78
+    width: 2.0
+    label: Transfer in indicator
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: TRAN_OUT
+    type: integer
+    start: 79
+    end: 80
+    width: 2.0
+    label: Transfer out indicator
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: YEAR
+    type: integer
+    start: 81
+    end: 84
+    width: 4.0
+    label: Calendar year
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: ZIPINC_QRTL
+    type: integer
+    start: 85
+    end: 86
+    width: 2.0
+    label: Median household income national quartile for patient ZIP Code
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+hospital:
+  file: StataLoad_NIS_2015_Hospital.Do
+  year: 2015
+  file_type: hospital
+  variable_count: 14
+  global_missing_values: ~
+  variables:
+  - name: DISCWT
+    type: double
+    start: 1
+    end: 11
+    width: 11.0
+    label: NIS discharge weight
+    missing_values:
+    - '-99.9999999'
+    - '-88.8888888'
+    - '-66.6666666'
+  - name: HOSP_BEDSIZE
+    type: integer
+    start: 12
+    end: 13
+    width: 2.0
+    label: Bed size of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_DIVISION
+    type: integer
+    start: 14
+    end: 15
+    width: 2.0
+    label: Census Division of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_LOCTEACH
+    type: integer
+    start: 16
+    end: 17
+    width: 2.0
+    label: Location/teaching status of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_NIS
+    type: integer
+    start: 18
+    end: 22
+    width: 5.0
+    label: NIS hospital number
+    missing_values:
+    - '-9999'
+    - '-8888'
+    - '-6666'
+  - name: HOSP_REGION
+    type: integer
+    start: 23
+    end: 24
+    width: 2.0
+    label: Region of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: H_CONTRL
+    type: integer
+    start: 25
+    end: 26
+    width: 2.0
+    label: Control/ownership of hospital (STRATA)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: NIS_STRATUM
+    type: integer
+    start: 27
+    end: 30
+    width: 4.0
+    label: NIS hospital stratum
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: N_DISC_U
+    type: integer
+    start: 31
+    end: 38
+    width: 8.0
+    label: Number of universe discharges in the stratum
+    missing_values:
+    - '-9999999'
+    - '-8888888'
+    - '-6666666'
+  - name: N_HOSP_U
+    type: integer
+    start: 39
+    end: 42
+    width: 4.0
+    label: Number of universe hospitals in the stratum
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: S_DISC_U
+    type: integer
+    start: 43
+    end: 50
+    width: 8.0
+    label: Number of sample discharges in the stratum
+    missing_values:
+    - '-9999999'
+    - '-8888888'
+    - '-6666666'
+  - name: S_HOSP_U
+    type: integer
+    start: 51
+    end: 54
+    width: 4.0
+    label: Number of sample hospitals in the stratum
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: TOTAL_DISC
+    type: integer
+    start: 55
+    end: 60
+    width: 6.0
+    label: Total number of discharges from this hospital in the NIS
+    missing_values:
+    - '-99999'
+    - '-88888'
+    - '-66666'
+  - name: YEAR
+    type: integer
+    start: 61
+    end: 64
+    width: 4.0
+    label: Calendar year
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'

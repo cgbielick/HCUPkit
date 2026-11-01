@@ -1,0 +1,321 @@
+---
+title: "Getting Started with HCUPkit"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with HCUPkit}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+## What is HCUPkit?
+
+HCUPkit is an R package for analyzing HCUP Nationwide Inpatient Sample (NIS)
+data across clinical and epidemiological domains. It handles the full pipeline from
+raw NIS ASCII files through publication-ready tables and figures, enforcing
+correct survey methodology at every step.
+
+**Core capabilities:**
+
+- Load and convert NIS ASCII data to efficient FST/parquet formats
+- Flag hospitalizations by diagnosis using ICD-9/ICD-10 codes, CCS categories,
+  or CCSR categories
+- Calculate Elixhauser comorbidity indices
+- Create survey design objects with correct NIS stratification
+- Calculate population-based rates using CDC denominators
+- Produce DUA-compliant tables and trend analyses
+
+## Important: NIS Data Represent Discharges, Not Patients
+
+NIS records are **hospital discharges**. A patient hospitalized three times in
+one year generates three records. All functions in this package operate on
+discharges. When interpreting results:
+
+- "Count" means discharge count, not patient count
+- "Rate" means hospitalizations per population, not patients per population
+- Mortality is in-hospital mortality (died during that hospitalization)
+
+## Prerequisites
+
+1. **NIS data files** — ASCII (.ASC) files purchased from HCUP
+2. **A HCUP Data Use Agreement (DUA)** — required for any NIS analysis;
+   HCUPkit enforces cell suppression rules automatically
+3. **R >= 4.1.0** with the dependencies listed in DESCRIPTION
+
+```{r install}
+# Install from GitHub
+remotes::install_github("cgbielick/HCUPkit")
+```
+
+```{r load}
+library(HCUPkit)
+library(dplyr)
+library(srvyr)
+```
+
+## Step 1: Load NIS Data
+
+### Option A: Load from raw ASCII files
+
+Each NIS year ships as fixed-width ASCII files. HCUPkit provides year-specific
+loader functions that parse these using the validated Stata .Do file definitions:
+
+```{r load-ascii}
+# Convert 2022 Core file from ASCII to FST
+result <- load_nis_2022_core(
+  asc_path = "path/to/NIS_2022_Core.ASC",
+  output_dir = "data/fst/"
+)
+
+# Read the converted FST file
+core_data <- fst::read_fst(result$data_path)
+```
+
+### Option B: Load pre-processed parquet files
+
+If your data is already converted to parquet format (e.g., after running the
+processing pipeline), use `load_parquet_files()`:
+
+```{r load-parquet}
+data <- load_parquet_files(
+  "data/flagged_lean",
+  years = 2016:2022,
+  col_select = c("HIV", "anyOI", "AGE", "FEMALE", "DIED", "RACE")
+)
+```
+
+Survey design columns (`HOSPID_final`, `NIS_STRATUM`, `DISCWT`, `YEAR`) are
+always included automatically.
+
+### Option C: Process multiple years through the full pipeline
+
+`flag_nis()` runs the complete pipeline for one or more NIS years: read
+parquet files, scan diagnosis and procedure columns, flag conditions, calculate
+Elixhauser comorbidities, and write flagged parquet output.
+
+```{r flag-pipeline}
+flag_nis(
+  parquet_dir = "data/parquet/",
+  output_dir = "data/flagged/",
+  years = 2016:2022,
+  dx_flags = list(HIV = c("B20"), PCP = c("B59")),
+  pr_flags = list(mech_vent = c("5A1955Z"))
+)
+```
+
+## Step 2: Flag Hospitalizations by Diagnosis
+
+`flag_nis()` is the primary function for identifying hospitalizations that match
+diagnosis or procedure code sets. It scans all DX and PR columns and adds binary
+indicator columns.
+
+```{r flag-basic}
+# Flag using direct ICD-10 codes
+flagged <- flag_nis(data, dx_flags = list(
+  HIV = c("B20"),
+  PCP = c("B59"),
+  CMV = c("B25", "B250", "B251", "B252", "B258", "B259")
+))
+
+table(flagged$HIV)
+table(flagged$PCP)
+```
+
+### Using CCS/CCSR categories
+
+For conditions that map to well-defined CCS (ICD-9 era) or CCSR (ICD-10 era)
+categories, use the helper functions to build flag specifications:
+
+```{r flag-ccs}
+# Build flags from CCS category codes
+flags_icd9 <- build_ccs_flags(
+  list(HIV = 5, TB = 1),
+  version = "icd9"
+)
+
+# Build flags from CCSR labels
+flags_icd10 <- build_ccs_flags(
+  list(HIV = "HIV disease", Sepsis = "Septicemia"),
+  version = "icd10"
+)
+
+# Browse available categories
+browse_ccs_labels("HIV", version = "ccsr")
+```
+
+### Using the ICD code library
+
+HCUPkit bundles a curated library of condition-to-code mappings. This is the
+recommended approach for consistency across studies:
+
+```{r flag-library}
+# See all available conditions
+list_conditions()
+
+# Get codes for a condition
+hiv_codes <- get_condition_codes("HIV", version = "both")
+
+# Use in flag_nis
+flagged <- flag_nis(data, dx_flags = list(
+  HIV = hiv_codes$icd10
+))
+```
+
+## Step 3: Calculate Elixhauser Comorbidities
+
+Elixhauser comorbidity indices quantify the burden of chronic conditions.
+HCUPkit uses POA-independent scoring suitable for the NIS:
+
+```{r elix}
+# Add 30 binary comorbidity columns
+data_elix <- calculate_elixhauser(flagged)
+
+# See which comorbidities are scored
+get_elixhauser_names()
+
+# Get grouped definitions (e.g., cardiovascular, substance)
+get_elixhauser_groups()
+
+# Flag specific comorbidity groups
+data_elix <- calculate_elixhauser(
+  flagged,
+  elix_groups = c("substance", "cardiovascular")
+)
+```
+
+## Step 4: Create Survey Design Objects
+
+NIS uses a stratified single-stage cluster design. All estimates must use survey
+procedures to produce valid national estimates. HCUPkit enforces this through
+`create_survey_object()`:
+
+```{r survey}
+# Create survey design with NIS stratification
+survey <- create_survey_object(flagged)
+
+# The survey object can be used with srvyr verbs
+survey %>%
+  group_by(YEAR) %>%
+  summarise(
+    n_hiv = survey_total(HIV, vartype = "ci"),
+    mortality = survey_mean(DIED * HIV, vartype = "ci")
+  )
+```
+
+The function validates that required design columns exist and warns if the data
+appears pre-filtered or unweighted.
+
+## Step 5: Calculate Population-Based Rates
+
+To convert discharge counts into population-based rates, you need CDC
+denominator data (persons with HIV by region/year).
+
+```{r rates}
+# Load bundled CDC Atlas Plus denominators
+denoms <- load_cdc_denominators()
+
+# Prepare regional denominators
+regional_denoms <- prepare_regional_denominators(denoms)
+
+# Calculate annual rates per 100,000
+rates <- calculate_annual_rates(
+  numerator_data = survey_summaries,
+  denominator_data = regional_denoms,
+  multiplier = 100000
+)
+```
+
+See `vignette("rate-calculation-workflow")` for the full rate calculation
+pipeline including quarterly rates.
+
+## Step 6: Produce Publication-Ready Output
+
+### Table 1 (demographics)
+
+```{r table1}
+tbl1 <- make_table1(
+  survey,
+  strata = "HIV",
+  variables = c("AGE", "FEMALE", "RACE", "PAY1", "ZIPINC_QRTL"),
+  format = "flextable"
+)
+```
+
+`make_table1()` automatically checks DUA compliance (cell suppression for
+n <= 10) before returning the table.
+
+### Trend tables
+
+```{r trend-table}
+trend_tbl <- make_trend_table(
+  rates,
+  conditions = c("PCP", "CMV", "Candida"),
+  format = "gt"
+)
+```
+
+### Trend plots
+
+```{r trend-plot}
+p <- plot_trend(
+  rates,
+  conditions = c("PCP", "CMV"),
+  facet_by = "region"
+)
+```
+
+### DUA compliance
+
+All table functions include automatic DUA checks. You can also run compliance
+checks manually:
+
+```{r dua}
+# Check a summary table for small cell counts
+check_table1_dua(tbl1)
+```
+
+## Step 7: Trend Analysis (Optional)
+
+For time-series analysis of rates, HCUPkit provides survey-weighted trend
+testing:
+
+```{r trends}
+# Test for linear trends
+trend_results <- test_trend(
+  rates,
+  condition = "PCP",
+  method = "wald"
+)
+
+# Calculate annual percent change with joinpoint detection
+trends <- calculate_trends(rates, conditions = c("PCP", "CMV"))
+```
+
+See `vignette("trend-analysis-workflow")` for the full trend analysis pipeline.
+
+## Cost Data
+
+If your NIS data includes TOTCHG (total charges), you can convert charges to
+costs using the HCUP cost-to-charge ratio files:
+
+```{r cost}
+data_cost <- apply_cost_conversion(flagged, year = 2022)
+```
+
+This function validates that the conversion is appropriate and warns if raw
+charges are used in analyses without conversion.
+
+## Next Steps
+
+- `vignette("rate-calculation-workflow")` — Full rate calculation pipeline
+- `vignette("survey-analysis-workflow")` — Survey-weighted analysis patterns
+- `vignette("trend-analysis-workflow")` — Trend analysis and visualization
+- `?flag_nis` — Comprehensive flagging documentation
+- `?calculate_elixhauser` — Comorbidity scoring details

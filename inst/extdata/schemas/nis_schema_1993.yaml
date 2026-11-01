@@ -1,0 +1,734 @@
+supplemental:
+  file: Stataload_NIS_1993_Supplemental.Do
+  year: 1993
+  file_type: supplemental
+  variable_count: 86
+  global_missing_values: ~
+  variables:
+  - name: TRENDWT
+    type: double
+    start: 1
+    end: 11
+    width: 11.0
+    label: Trend weight to discharges in the universe
+    missing_values:
+    - '-99.9999999'
+    - '-88.8888888'
+    - '-66.6666666'
+  - name: SEQ
+    type: double
+    start: 12
+    end: 24
+    width: 13.0
+    label: I:HCUP-3 record sequence number
+    missing_values:
+    - '-999999999999'
+    - '-888888888888'
+    - '-666666666666'
+  - name: AWEEKEND
+    type: integer
+    start: 25
+    end: 26
+    width: 2.0
+    label: Admission day is a weekend
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DISPUNIFORM
+    type: integer
+    start: 27
+    end: 28
+    width: 2.0
+    label: Disposition of patient (uniform)
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: FEMALE
+    type: integer
+    start: 29
+    end: 30
+    width: 2.0
+    label: Indicator of sex
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: PRCCS1
+    type: integer
+    start: 31
+    end: 33
+    width: 3.0
+    label: 'CCS: principal procedure'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS2
+    type: integer
+    start: 34
+    end: 36
+    width: 3.0
+    label: 'CCS: procedure 2'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS3
+    type: integer
+    start: 37
+    end: 39
+    width: 3.0
+    label: 'CCS: procedure 3'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS4
+    type: integer
+    start: 40
+    end: 42
+    width: 3.0
+    label: 'CCS: procedure 4'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS5
+    type: integer
+    start: 43
+    end: 45
+    width: 3.0
+    label: 'CCS: procedure 5'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS6
+    type: integer
+    start: 46
+    end: 48
+    width: 3.0
+    label: 'CCS: procedure 6'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS7
+    type: integer
+    start: 49
+    end: 51
+    width: 3.0
+    label: 'CCS: procedure 7'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS8
+    type: integer
+    start: 52
+    end: 54
+    width: 3.0
+    label: 'CCS: procedure 8'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS9
+    type: integer
+    start: 55
+    end: 57
+    width: 3.0
+    label: 'CCS: procedure 9'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS10
+    type: integer
+    start: 58
+    end: 60
+    width: 3.0
+    label: 'CCS: procedure 10'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS11
+    type: integer
+    start: 61
+    end: 63
+    width: 3.0
+    label: 'CCS: procedure 11'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS12
+    type: integer
+    start: 64
+    end: 66
+    width: 3.0
+    label: 'CCS: procedure 12'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS13
+    type: integer
+    start: 67
+    end: 69
+    width: 3.0
+    label: 'CCS: procedure 13'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS14
+    type: integer
+    start: 70
+    end: 72
+    width: 3.0
+    label: 'CCS: procedure 14'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: PRCCS15
+    type: integer
+    start: 73
+    end: 75
+    width: 3.0
+    label: 'CCS: procedure 15'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: NIS_STRATUM
+    type: integer
+    start: 76
+    end: 79
+    width: 4.0
+    label: H:Stratum used to post-stratify hospital
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: TOTAL_DISC
+    type: integer
+    start: 80
+    end: 85
+    width: 6.0
+    label: H:Total hospital discharges
+    missing_values:
+    - '-99999'
+    - '-88888'
+    - '-66666'
+  - name: HOSP_BEDSIZE
+    type: integer
+    start: 86
+    end: 87
+    width: 2.0
+    label: Bed size of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_CONTROL
+    type: integer
+    start: 88
+    end: 89
+    width: 2.0
+    label: Control/ownership of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_LOCATION
+    type: integer
+    start: 90
+    end: 91
+    width: 2.0
+    label: Location (urban/rural) of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_LOCTEACH
+    type: integer
+    start: 92
+    end: 93
+    width: 2.0
+    label: Location/teaching status of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_REGION
+    type: integer
+    start: 94
+    end: 95
+    width: 2.0
+    label: Region of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: HOSP_TEACH
+    type: integer
+    start: 96
+    end: 97
+    width: 2.0
+    label: Teaching status of hospital
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: NDX
+    type: integer
+    start: 98
+    end: 99
+    width: 2.0
+    label: I:Number of diagnoses on this discharge
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: DXCCS1
+    type: integer
+    start: 100
+    end: 102
+    width: 3.0
+    label: 'CCS: principal diagnosis'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS2
+    type: integer
+    start: 103
+    end: 105
+    width: 3.0
+    label: 'CCS: diagnosis 2'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS3
+    type: integer
+    start: 106
+    end: 108
+    width: 3.0
+    label: 'CCS: diagnosis 3'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS4
+    type: integer
+    start: 109
+    end: 111
+    width: 3.0
+    label: 'CCS: diagnosis 4'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS5
+    type: integer
+    start: 112
+    end: 114
+    width: 3.0
+    label: 'CCS: diagnosis 5'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS6
+    type: integer
+    start: 115
+    end: 117
+    width: 3.0
+    label: 'CCS: diagnosis 6'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS7
+    type: integer
+    start: 118
+    end: 120
+    width: 3.0
+    label: 'CCS: diagnosis 7'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS8
+    type: integer
+    start: 121
+    end: 123
+    width: 3.0
+    label: 'CCS: diagnosis 8'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS9
+    type: integer
+    start: 124
+    end: 126
+    width: 3.0
+    label: 'CCS: diagnosis 9'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS10
+    type: integer
+    start: 127
+    end: 129
+    width: 3.0
+    label: 'CCS: diagnosis 10'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS11
+    type: integer
+    start: 130
+    end: 132
+    width: 3.0
+    label: 'CCS: diagnosis 11'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS12
+    type: integer
+    start: 133
+    end: 135
+    width: 3.0
+    label: 'CCS: diagnosis 12'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS13
+    type: integer
+    start: 136
+    end: 138
+    width: 3.0
+    label: 'CCS: diagnosis 13'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS14
+    type: integer
+    start: 139
+    end: 141
+    width: 3.0
+    label: 'CCS: diagnosis 14'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DXCCS15
+    type: integer
+    start: 142
+    end: 144
+    width: 3.0
+    label: 'CCS: diagnosis 15'
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: E_CCS1
+    type: integer
+    start: 145
+    end: 148
+    width: 4.0
+    label: 'CCS: E Code 1'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS2
+    type: integer
+    start: 149
+    end: 152
+    width: 4.0
+    label: 'CCS: E Code 2'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS3
+    type: integer
+    start: 153
+    end: 156
+    width: 4.0
+    label: 'CCS: E Code 3'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: E_CCS4
+    type: integer
+    start: 157
+    end: 160
+    width: 4.0
+    label: 'CCS: E Code 4'
+    missing_values:
+    - '-999'
+    - '-888'
+    - '-666'
+  - name: ELECTIVE
+    type: integer
+    start: 161
+    end: 162
+    width: 2.0
+    label: Elective versus non-elective admission
+    missing_values:
+    - '-9'
+    - '-8'
+    - '-6'
+    - '-5'
+  - name: NECODE
+    type: integer
+    start: 163
+    end: 165
+    width: 3.0
+    label: Number of E codes on this record
+    missing_values:
+    - '-99'
+    - '-88'
+    - '-66'
+  - name: DX1
+    type: character
+    start: 166
+    end: 170
+    width: 5.0
+    label: I:Principal diagnosis
+  - name: PR1
+    type: character
+    start: 171
+    end: 174
+    width: 4.0
+    label: I:Principal procedure
+  - name: DX2
+    type: character
+    start: 175
+    end: 179
+    width: 5.0
+    label: I:Diagnosis 2
+  - name: DX3
+    type: character
+    start: 180
+    end: 184
+    width: 5.0
+    label: I:Diagnosis 3
+  - name: DX4
+    type: character
+    start: 185
+    end: 189
+    width: 5.0
+    label: I:Diagnosis 4
+  - name: DX5
+    type: character
+    start: 190
+    end: 194
+    width: 5.0
+    label: I:Diagnosis 5
+  - name: DX6
+    type: character
+    start: 195
+    end: 199
+    width: 5.0
+    label: I:Diagnosis 6
+  - name: DX7
+    type: character
+    start: 200
+    end: 204
+    width: 5.0
+    label: I:Diagnosis 7
+  - name: DX8
+    type: character
+    start: 205
+    end: 209
+    width: 5.0
+    label: I:Diagnosis 8
+  - name: DX9
+    type: character
+    start: 210
+    end: 214
+    width: 5.0
+    label: I:Diagnosis 9
+  - name: DX10
+    type: character
+    start: 215
+    end: 219
+    width: 5.0
+    label: I:Diagnosis 10
+  - name: DX11
+    type: character
+    start: 220
+    end: 224
+    width: 5.0
+    label: I:Diagnosis 11
+  - name: DX12
+    type: character
+    start: 225
+    end: 229
+    width: 5.0
+    label: I:Diagnosis 12
+  - name: DX13
+    type: character
+    start: 230
+    end: 234
+    width: 5.0
+    label: I:Diagnosis 13
+  - name: DX14
+    type: character
+    start: 235
+    end: 239
+    width: 5.0
+    label: I:Diagnosis 14
+  - name: DX15
+    type: character
+    start: 240
+    end: 244
+    width: 5.0
+    label: I:Diagnosis 15
+  - name: PR2
+    type: character
+    start: 245
+    end: 248
+    width: 4.0
+    label: I:Procedure 2
+  - name: PR3
+    type: character
+    start: 249
+    end: 252
+    width: 4.0
+    label: I:Procedure 3
+  - name: PR4
+    type: character
+    start: 253
+    end: 256
+    width: 4.0
+    label: I:Procedure 4
+  - name: PR5
+    type: character
+    start: 257
+    end: 260
+    width: 4.0
+    label: I:Procedure 5
+  - name: PR6
+    type: character
+    start: 261
+    end: 264
+    width: 4.0
+    label: I:Procedure 6
+  - name: PR7
+    type: character
+    start: 265
+    end: 268
+    width: 4.0
+    label: I:Procedure 7
+  - name: PR8
+    type: character
+    start: 269
+    end: 272
+    width: 4.0
+    label: I:Procedure 8
+  - name: PR9
+    type: character
+    start: 273
+    end: 276
+    width: 4.0
+    label: I:Procedure 9
+  - name: PR10
+    type: character
+    start: 277
+    end: 280
+    width: 4.0
+    label: I:Procedure 10
+  - name: PR11
+    type: character
+    start: 281
+    end: 284
+    width: 4.0
+    label: I:Procedure 11
+  - name: PR12
+    type: character
+    start: 285
+    end: 288
+    width: 4.0
+    label: I:Procedure 12
+  - name: PR13
+    type: character
+    start: 289
+    end: 292
+    width: 4.0
+    label: I:Procedure 13
+  - name: PR14
+    type: character
+    start: 293
+    end: 296
+    width: 4.0
+    label: I:Procedure 14
+  - name: PR15
+    type: character
+    start: 297
+    end: 300
+    width: 4.0
+    label: I:Procedure 15
+  - name: ECODE1
+    type: character
+    start: 301
+    end: 305
+    width: 5.0
+    label: E code 1
+  - name: ECODE2
+    type: character
+    start: 306
+    end: 310
+    width: 5.0
+    label: E code 2
+  - name: ECODE3
+    type: character
+    start: 311
+    end: 315
+    width: 5.0
+    label: E code 3
+  - name: ECODE4
+    type: character
+    start: 316
+    end: 320
+    width: 5.0
+    label: E code 4
+  - name: MDNUM1_S
+    type: character
+    start: 321
+    end: 336
+    width: 16.0
+    label: Physician 1 number (synthetic)
+  - name: MDNUM2_S
+    type: character
+    start: 337
+    end: 352
+    width: 16.0
+    label: Physician 2 number (synthetic)

@@ -1,0 +1,60 @@
+Package: HCUPkit
+Title: Tools for Working with HCUP Nationwide Inpatient Sample (NIS) Data
+Version: 1.1.2
+Authors@R:
+    person(given = "Catherine",
+           family = "Bielick",
+           role = c("aut", "cre"),
+           email = "cbielick@gmail.com",
+           comment = c(ORCID = "0000-0003-1871-3909"))
+Author: Catherine Bielick [aut, cre] (<https://orcid.org/0000-0003-1871-3909>)
+Maintainer: Catherine Bielick <cbielick@gmail.com>
+URL: https://github.com/cgbielick/HCUPkit
+BugReports: https://github.com/cgbielick/HCUPkit/issues
+Description: Provides functions to load, process, label, and analyze
+    data from the Healthcare Cost and Utilization Project (HCUP)
+    Nationwide Inpatient Sample (NIS), adhering to HCUP methodology
+    and data use agreement requirements. Includes tools for handling
+    year-specific file structures, applying AHRQ software tools (like
+    CCSR, CMR), managing weights and survey design, and ensuring DUA
+    compliance.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    data.table,
+    dplyr,
+    arrow,
+    fst,
+    readr,
+    srvyr,
+    survey,
+    foreach,
+    doParallel,
+    parallel,
+    stats,
+    utils,
+    purrr,
+    rlang,
+    stringr,
+    ggplot2,
+    gtsummary,
+    memoise
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    patchwork,
+    grid,
+    flextable,
+    officer,
+    writexl,
+    gt,
+    lifecycle,
+    yaml,
+    withr
+VignetteBuilder: knitr
+Depends: R (>= 4.1.0)
+Config/testthat/edition: 3
+LazyData: true
+Config/roxygen2/version: 8.0.0

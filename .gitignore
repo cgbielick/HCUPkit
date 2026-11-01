@@ -1,0 +1,27 @@
+# R session artifacts
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Build artifacts
+*.Rcheck/
+..Rcheck/
+/doc/
+/Meta/
+inst/doc
+
+# IDE / local
+*.Rproj
+*.code-workspace
+.vscode/
+.idea/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
